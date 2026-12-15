@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
 import { Section } from './Section';
@@ -15,12 +15,32 @@ interface ProjectsProps {
 type Filter = 'all' | ProjectCategory;
 
 const FILTERS: Filter[] = ['all', 'web', 'ai', 'dotnet', 'linux', 'other'];
-const PAGE_SIZE = 9;
+
+/** Columnas de la grilla según el ancho (mismos cortes que sm / lg de Tailwind). */
+function useColumns(): 1 | 2 | 3 {
+  const get = (): 1 | 2 | 3 =>
+    typeof window === 'undefined' ? 3 : window.matchMedia('(min-width: 1024px)').matches ? 3 : window.matchMedia('(min-width: 640px)').matches ? 2 : 1;
+  const [cols, setCols] = useState<1 | 2 | 3>(get);
+  useEffect(() => {
+    const update = () => setCols(get());
+    const queries = [window.matchMedia('(min-width: 640px)'), window.matchMedia('(min-width: 1024px)')];
+    queries.forEach((q) => q.addEventListener('change', update));
+    return () => queries.forEach((q) => q.removeEventListener('change', update));
+  }, []);
+  return cols;
+}
+
+// Siempre filas completas mientras haya "Ver más": 2 filas al inicio en escritorio y
+// 2 filas por clic (6); en tablet 4 tarjetas (2 filas) y en celular 3 tarjetas.
+const INITIAL = { 1: 6, 2: 8, 3: 6 } as const;
+const STEP = { 1: 3, 2: 4, 3: 6 } as const;
 const MAX_TECH = 4;
 
 export function Projects({ t, isDark }: ProjectsProps) {
   const [filter, setFilter] = useState<Filter>('all');
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const cols = useColumns();
+  const [pages, setPages] = useState(0);
+  const visibleCount = INITIAL[cols] + pages * STEP[cols];
 
   const all = getProjects(t);
   const filtered = all.filter((p) => filter === 'all' || p.category === filter);
@@ -34,7 +54,7 @@ export function Projects({ t, isDark }: ProjectsProps) {
 
   const selectFilter = (f: Filter) => {
     setFilter(f);
-    setVisibleCount(PAGE_SIZE);
+    setPages(0);
   };
 
   const renderCard = (project: Project) => {
@@ -44,8 +64,6 @@ export function Projects({ t, isDark }: ProjectsProps) {
       <article
         key={project.title}
         className={`project-card relative ${
-          project.featured ? 'lg:col-span-3' : 'lg:col-span-2'
-        } sm:col-span-1 ${
           isDark
             ? 'bg-surface-dark border border-white/10 hover:border-primary-400/50'
             : 'bg-surface-light border border-neutral-200 hover:border-primary-500/50'
@@ -179,12 +197,12 @@ export function Projects({ t, isDark }: ProjectsProps) {
         </div>
       }
     >
-      <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">{visible.map(renderCard)}</div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">{visible.map(renderCard)}</div>
 
       {remaining > 0 && (
         <ShowMoreButton
           isDark={isDark}
-          onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+          onClick={() => setPages((n) => n + 1)}
           label={`${t.projectsUi.showMore} (${remaining} ${t.projectsUi.remaining})`}
         />
       )}
