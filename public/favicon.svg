@@ -1,12 +1,13 @@
-<?xml version="1.0" standalone="no"?>
-<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 20010904//EN"
- "http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd">
 <svg version="1.0" xmlns="http://www.w3.org/2000/svg"
- width="128.000000pt" height="128.000000pt" viewBox="0 0 128.000000 128.000000"
+ viewBox="0 0 128.000000 128.000000"
  preserveAspectRatio="xMidYMid meet">
 
+<style>
+  path { fill: #000000; }
+  @media (prefers-color-scheme: dark) { path { fill: #ffffff; } }
+</style>
 <g transform="translate(0.000000,128.000000) scale(0.100000,-0.100000)"
-fill="#000000" stroke="none">
+stroke="none">
 <path d="M513 1185 c-92 -20 -196 -79 -269 -152 -217 -217 -216 -569 2 -787
 270 -271 725 -196 894 147 208 422 -164 893 -627 792z m450 -306 c43 -12 101
 -59 122 -99 39 -75 26 -167 -31 -230 -36 -39 -103 -70 -155 -70 -23 0 -28 -5
