@@ -6,6 +6,7 @@ import { ShowMoreButton } from './ShowMoreButton';
 import { LazyImage } from './LazyImage';
 import { getProjects, defaultImageUrl, type Project, type ProjectCategory } from '../data/projects';
 import { ProjectCover } from './ProjectCover';
+import { slugify } from '../lib/sections';
 
 interface ProjectsProps {
   t: any;
@@ -167,6 +168,7 @@ export function Projects({ t, isDark }: ProjectsProps) {
   return (
     <Section
       id="projects"
+      slug={slugify(t.nav.projects)}
       title={t.projects}
       subtitle={t.projectsUi.subtitle}
       isDark={isDark}

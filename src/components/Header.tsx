@@ -53,16 +53,33 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
       } backdrop-blur-md`}
     >
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-        <h2 
-          onClick={scrollToTop}
-          className={`text-lg sm:text-xl font-display font-semibold tracking-tight bg-linear-to-r text-transparent bg-clip-text cursor-pointer hover:opacity-80 transition-opacity ${
-            isDark
-              ? 'from-primary-200 via-primary-400 to-primary-300'
-              : 'from-primary-700 via-primary-600 to-primary-500'
-          }`}
-        >
-          Lucas Ariel Beronne
-        </h2>
+        <div className="min-w-0">
+          <h2
+            onClick={scrollToTop}
+            className={`text-lg sm:text-xl leading-tight font-display font-semibold tracking-tight bg-linear-to-r text-transparent bg-clip-text cursor-pointer hover:opacity-80 transition-opacity ${
+              isDark
+                ? 'from-primary-200 via-primary-400 to-primary-300'
+                : 'from-primary-700 via-primary-600 to-primary-500'
+            }`}
+          >
+            Lucas Ariel Beronne
+          </h2>
+          {/* En pantallas chicas el menú se oculta: se muestra la sección actual bajo el nombre. */}
+          <p
+            aria-live="polite"
+            className={`md:hidden font-mono text-[11px] leading-none mt-1 h-3 truncate transition-opacity duration-200 ${
+              active ? 'opacity-100' : 'opacity-0'
+            } ${isDark ? 'text-primary-300' : 'text-primary-700'}`}
+          >
+            {active && (
+              <>
+                {String(NAV_IDS.indexOf(active as (typeof NAV_IDS)[number]) + 1).padStart(2, '0')}
+                <span className="opacity-50"> / </span>
+                {navLabels[active as (typeof NAV_IDS)[number]]}
+              </>
+            )}
+          </p>
+        </div>
         <nav className="hidden md:flex items-center gap-1" aria-label="Sections">
           {NAV_IDS.map((id) => (
             <button

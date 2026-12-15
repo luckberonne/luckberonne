@@ -154,6 +154,7 @@ function App() {
           showMore: t.showMore,
           showLess: t.showLess,
           sectionsUi: t.sectionsUi,
+          nav: t.nav,
         }}
         setSelectedExperience={setSelectedExperience}
       />
