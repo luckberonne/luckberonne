@@ -169,10 +169,21 @@ export function CodeBackdrop({ isDark, className }: CodeBackdropProps) {
     window.addEventListener('pointermove', onHover, { passive: true });
     canvas.addEventListener('click', onClick);
     document.addEventListener('pointerleave', onLeave);
+    // Pausa la animación cuando el hero no se ve (scroll) para no gastar CPU/batería.
+    let visible = true;
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (reduce) return;
+      cancelAnimationFrame(raf);
+      if (visible) raf = requestAnimationFrame(loop);
+    });
+    observer.observe(canvas);
+
     if (reduce) draw();
     else raf = requestAnimationFrame(loop);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(raf);
       window.removeEventListener('resize', resize);
       window.removeEventListener('pointermove', onMove);

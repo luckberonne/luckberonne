@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
     <!-- Meta Description -->
-    <meta name="description" content="Portfolio de Lucas Beronne, desarrollador full stack. Proyectos, experiencia y habilidades en .NET, React, Next.js, Azure y AI." />
+    <meta name="description" content="Lucas Beronne, Desarrollador Fullstack Senior y Analista en Sistemas (Argentina, remoto). .NET, React, TypeScript y agentes de IA. Experiencia, proyectos y habilidades." />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="bingbot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -17,7 +17,7 @@
     <meta name="apple-mobile-web-app-title" content="Lucas Beronne" />
     
     <!-- Meta Keywords -->
-    <meta name="keywords" content="Lucas Beronne, portfolio, full stack, dotnet, react, next.js, azure, ai, software developer, proyectos" />
+    <meta name="keywords" content="Lucas Beronne, desarrollador fullstack senior, analista en sistemas, .NET, React, TypeScript, agentes de IA, MCP, LangGraph, Claude Code, portfolio, Argentina, remoto" />
     
     <!-- Meta Author -->
     <meta name="author" content="Lucas Beronne" />
@@ -28,11 +28,12 @@
     <link rel="alternate" hreflang="en" href="https://www.lucasberonne.com.ar/" />
     <link rel="alternate" hreflang="x-default" href="https://www.lucasberonne.com.ar/" />
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="alternate" type="text/markdown" title="llms.txt" href="/llms.txt" />
 
     <!-- Open Graph Meta -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Lucas Beronne - Portfolio" />
-    <meta property="og:description" content="Portfolio de Lucas Beronne, desarrollador full stack. Proyectos, experiencia y habilidades en .NET, React, Next.js, Azure y AI." />
+    <meta property="og:title" content="Lucas Beronne · Desarrollador Fullstack Senior" />
+    <meta property="og:description" content="Lucas Beronne, Desarrollador Fullstack Senior y Analista en Sistemas (Argentina, remoto). .NET, React, TypeScript y agentes de IA. Experiencia, proyectos y habilidades." />
     <meta property="og:image" content="https://www.lucasberonne.com.ar/preview.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -44,8 +45,8 @@
     
     <!-- Twitter Card Meta -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Lucas Beronne - Portfolio" />
-    <meta name="twitter:description" content="Portfolio de Lucas Beronne, desarrollador full stack. Proyectos, experiencia y habilidades en .NET, React, Next.js, Azure y AI." />
+    <meta name="twitter:title" content="Lucas Beronne · Desarrollador Fullstack Senior" />
+    <meta name="twitter:description" content="Lucas Beronne, Desarrollador Fullstack Senior y Analista en Sistemas (Argentina, remoto). .NET, React, TypeScript y agentes de IA. Experiencia, proyectos y habilidades." />
     <meta name="twitter:image" content="https://www.lucasberonne.com.ar/preview.jpg" />
     <meta name="twitter:image:alt" content="Vista previa del portfolio de Lucas Beronne" />
 
@@ -57,41 +58,48 @@
       rel="stylesheet"
     />
     
-    <title>Lucas Beronne - Portfolio</title>
+    <title>Lucas Beronne · Desarrollador Fullstack Senior · .NET, React y agentes de IA</title>
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
             "@type": "Person",
+            "@id": "https://www.lucasberonne.com.ar/#person",
             "name": "Lucas Ariel Beronne",
             "url": "https://www.lucasberonne.com.ar/",
             "image": "https://www.lucasberonne.com.ar/preview.jpg",
-            "jobTitle": "Senior Software Developer",
-            "description": "Full stack developer especializado en .NET, React, Next.js y Azure con foco en producto, performance y AI.",
+            "jobTitle": "Desarrollador Fullstack Senior · Analista en Sistemas",
+            "description": "Desarrollador Fullstack Senior y Analista en Sistemas con más de 7 años de experiencia en .NET, React y TypeScript, que además diseña y construye agentes de IA.",
+            "email": "mailto:lucasberonne@gmail.com",
+            "nationality": { "@type": "Country", "name": "Argentina" },
+            "worksFor": { "@type": "Organization", "name": "Banco Galicia" },
+            "alumniOf": [
+              { "@type": "CollegeOrUniversity", "name": "ORT Argentina" },
+              { "@type": "CollegeOrUniversity", "name": "Universidad Tecnológica Nacional" }
+            ],
             "sameAs": [
               "https://github.com/luckberonne",
               "https://www.linkedin.com/in/lucas-beronne/"
             ],
             "knowsAbout": [
-              ".NET",
-              "React",
-              "Next.js",
-              "TypeScript",
-              "Azure",
-              "AI"
+              ".NET", "React", "TypeScript", "Next.js", "Node.js", "NestJS", "SQL Server", "PostgreSQL",
+              "Azure", "Docker", "Agentes de IA", "MCP (Model Context Protocol)", "LangGraph", "Claude Code"
             ]
           },
           {
             "@type": "WebSite",
+            "@id": "https://www.lucasberonne.com.ar/#website",
             "name": "Lucas Beronne - Portfolio",
             "url": "https://www.lucasberonne.com.ar/",
-            "description": "Portfolio profesional de Lucas Beronne con proyectos, experiencia y habilidades.",
-            "inLanguage": "es-AR",
-            "publisher": {
-              "@type": "Person",
-              "name": "Lucas Ariel Beronne"
-            }
+            "description": "Portfolio profesional de Lucas Beronne con experiencia, proyectos, habilidades y formación.",
+            "inLanguage": ["es-AR", "en"],
+            "publisher": { "@id": "https://www.lucasberonne.com.ar/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "url": "https://www.lucasberonne.com.ar/",
+            "mainEntity": { "@id": "https://www.lucasberonne.com.ar/#person" }
           }
         ]
       }
@@ -99,6 +107,26 @@
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="font-family:system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.6">
+        <h1>Lucas Ariel Beronne</h1>
+        <p><strong>Desarrollador Fullstack Senior · Analista en Sistemas</strong> — Argentina, trabajo remoto.</p>
+        <p>Más de 7 años de experiencia con .NET, React y TypeScript. Diseña y construye agentes de IA (MCP, LangGraph, Claude Code), incluido un agente conversacional consultivo de comercio exterior para clientes de un banco.</p>
+        <h2>Experiencia</h2>
+        <ul>
+          <li>SR Developer — Banco Galicia (2024 – actualidad)</li>
+          <li>SSr / Jr Fullstack Developer y QA Tester — PlanexWare S.A. (2019 – 2024)</li>
+        </ul>
+        <h2>Enlaces</h2>
+        <ul>
+          <li><a href="https://github.com/luckberonne">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/lucas-beronne/">LinkedIn</a></li>
+          <li><a href="/llms-full.txt">Perfil completo en texto plano</a></li>
+          <li><a href="mailto:lucasberonne@gmail.com">lucasberonne@gmail.com</a></li>
+        </ul>
+        <p>Este sitio necesita JavaScript para mostrar la versión interactiva.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

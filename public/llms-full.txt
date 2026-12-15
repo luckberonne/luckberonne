@@ -1,0 +1,53 @@
+# Lucas Ariel Beronne — Desarrollador Fullstack Senior · Analista en Sistemas
+
+Sitio: https://www.lucasberonne.com.ar/
+GitHub: https://github.com/luckberonne
+LinkedIn: https://www.linkedin.com/in/lucas-beronne/
+Contacto: lucasberonne@gmail.com
+Ubicación: Argentina · trabajo remoto
+English: Senior Fullstack Developer · Systems Analyst, Argentina (remote).
+
+## Sobre mí
+Desarrollador Fullstack Senior con más de 7 años (desde 2019) creando soluciones que combinan backend sólido y frontend moderno. Trabaja con agentes de IA: diseña y construye asistentes conversacionales y flujos con herramientas (MCP, LangGraph, Claude Code). Aplica arquitectura limpia, cuida la performance y automatiza despliegues.
+
+## Experiencia
+### SR Developer — Banco Galicia (2024 – actualidad)
+- Creación de un agente conversacional consultivo de comercio exterior (Comex) para clientes del banco.
+- Desarrollo y mantenimiento de aplicaciones en .NET y React.
+- Optimización de sistemas y procesos bancarios; nuevos servicios digitales.
+- Tecnologías: .NET, agentes de IA, SQL Server, REST APIs, React, Jenkins, NestJS.
+
+### SSr Fullstack Developer — PlanexWare S.A. (2022 – 2024)
+- Definición de arquitecturas de APIs REST y backend en .NET.
+- Documentación técnica, capacitación de desarrolladores junior, investigación de nuevas tecnologías.
+
+### Jr Fullstack Developer — PlanexWare S.A. (2021 – 2022)
+- APIs REST y aplicaciones web con Angular; migración de sistemas heredados; procedimientos almacenados; automatización.
+
+### QA Tester — PlanexWare S.A. (2019 – 2021)
+- Planes de prueba; pruebas unitarias, de regresión y estrés; seguimiento en Azure DevOps.
+
+## Formación
+- Analista en Sistemas — ORT Argentina (2024 – 2026, recibido).
+- Ingeniería en Sistemas de Información — Universidad Tecnológica Nacional (desde 2020, en curso).
+
+## Habilidades
+- IA y agentes: agentes de IA, harnesses de agentes, Claude Code, skills y subagentes, MCP, A2A, LangGraph, Langfuse, Ollama / LLMs locales, prompt engineering, evaluación de LLMs, Gemini API.
+- Backend: .NET, Node.js, NestJS, Java, Python, REST APIs, SOAP, Entity Framework, Prisma.
+- Frontend: TypeScript/JavaScript, React, Next.js, Angular, Blazor, Astro, Tailwind CSS, HTML/CSS.
+- Bases de datos: SQL Server, PostgreSQL, MySQL, Redis.
+- DevOps: Git/GitHub, Docker, Azure, Azure DevOps, GitHub Actions, Jenkins, SonarQube, Kibana.
+- Testing: Cypress, Playwright.
+
+## Proyectos
+- HubScrum — https://hubscrum.lucera.dedyn.io/ — herramientas para equipos ágiles sin registro (TypeScript, React, WebSockets).
+- Radar Normativo — https://rnormativo.com.ar/ — seguimiento de cambios normativos en comercio exterior (C#, TypeScript, PostgreSQL, Docker). Código: https://github.com/luckberonne/RadarNormativo
+- observe-llm — https://github.com/luckberonne/observe-llm — observabilidad para agentes LLM (Python, LangGraph, Langfuse, FastAPI, Docker).
+- conductor — https://github.com/luckberonne/conductor — orquestador de agentes locales controlado desde Telegram.
+- MCPrompt — https://github.com/luckberonne/MCPrompt — servidor MCP para elegir chatmodes de Copilot.
+- HistoricMD — https://github.com/luckberonne/HistoricMD — extensión de VS Code (Marketplace: luckberonne.historicmd).
+- RuleEngineCLI — https://github.com/luckberonne/RuleEngineCLI — clasificador de comandos de shell (lectura / reversible / destructivo).
+- Kytame — https://github.com/luckberonne/Kytame — marcador de combates de Taekwondo en tiempo real (SignalR).
+- Makeos — https://github.com/luckberonne/Makeos — servicio ASP.NET Core que extrae texto de PDFs con posiciones.
+- GentoPass — https://github.com/luckberonne/GentoPass — generador y gestor de contraseñas.
+- Más: https://github.com/luckberonne?tab=repositories

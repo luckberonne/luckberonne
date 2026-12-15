@@ -1,17 +1,22 @@
-# Lucas Beronne - Portfolio
-> Portfolio profesional de Lucas Beronne con proyectos, experiencia y habilidades.
+# Lucas Ariel Beronne
 
-## Site
-- https://www.lucasberonne.com.ar/
+> Desarrollador Fullstack Senior y Analista en Sistemas de Argentina (trabajo remoto). Más de 7 años de experiencia en .NET, React y TypeScript; hoy también diseña y construye agentes de IA (MCP, LangGraph, Claude Code), incluido un agente conversacional consultivo de comercio exterior para clientes de un banco.
+> English: Senior Fullstack Developer and Systems Analyst based in Argentina (remote). 7+ years with .NET, React and TypeScript; also builds AI agents (MCP, LangGraph, Claude Code).
 
-## Sections
-- https://www.lucasberonne.com.ar/#projects
-- https://www.lucasberonne.com.ar/#experience
-- https://www.lucasberonne.com.ar/#skills
-- https://www.lucasberonne.com.ar/#courses
-- https://www.lucasberonne.com.ar/#education
-- https://www.lucasberonne.com.ar/#about
+## Perfil
+- [Portfolio](https://www.lucasberonne.com.ar/): sitio personal con experiencia, proyectos, habilidades y formación (español e inglés).
+- [Versión completa en texto plano](https://www.lucasberonne.com.ar/llms-full.txt): experiencia, stack, formación y proyectos en detalle.
+- [LinkedIn](https://www.linkedin.com/in/lucas-beronne/)
+- [GitHub](https://github.com/luckberonne)
+- Contacto: lucasberonne@gmail.com
 
-## Contact
-- https://www.linkedin.com/in/lucas-beronne/
-- mailto:lucasberonne@gmail.com
+## Proyectos destacados
+- [HubScrum](https://hubscrum.lucera.dedyn.io/): herramientas instantáneas para equipos ágiles (Planning Poker, retros, daily), sin registro.
+- [Radar Normativo](https://rnormativo.com.ar/): seguimiento de cambios normativos en comercio exterior. [Código](https://github.com/luckberonne/RadarNormativo).
+- [observe-llm](https://github.com/luckberonne/observe-llm): observabilidad para agentes LLM en producción, con auto-corrección (LangGraph + Langfuse).
+- [conductor](https://github.com/luckberonne/conductor): orquestador de agentes locales (Claude Code / OpenCode) controlado desde Telegram.
+- [MCPrompt](https://github.com/luckberonne/MCPrompt): servidor MCP que elige el chatmode de Copilot más adecuado al contexto.
+- [HistoricMD](https://github.com/luckberonne/HistoricMD): extensión de VS Code para recorrer el historial de commits de un archivo.
+
+## Optional
+- [Todos los repositorios](https://github.com/luckberonne?tab=repositories)

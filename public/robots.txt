@@ -1,4 +1,18 @@
 User-agent: *
 Allow: /
 
+# Crawlers de IA / buscadores con LLM: bienvenidos (ver /llms.txt)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
 Sitemap: https://www.lucasberonne.com.ar/sitemap.xml
