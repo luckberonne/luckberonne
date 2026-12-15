@@ -87,7 +87,7 @@ export function Projects({ t, isDark }: ProjectsProps) {
             />
           )}
           <span
-            className={`absolute top-3 left-3 text-xs px-2.5 py-1 rounded-full border backdrop-blur ${
+            className={`absolute top-3 left-3 text-xs px-2.5 py-1 rounded-full border backdrop-blur-sm ${
               isDark
                 ? 'bg-neutral-950/75 text-neutral-100 border-white/10'
                 : 'bg-white/85 text-neutral-800 border-neutral-200'

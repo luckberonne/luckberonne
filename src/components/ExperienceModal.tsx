@@ -58,7 +58,7 @@ export function ExperienceModal({ experience, onClose, isDark, t }: ExperienceMo
           onClick={onClose}
           aria-label={t.close}
           autoFocus
-          className={`absolute top-4 right-4 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400 ${
+          className={`absolute top-4 right-4 rounded focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-400 ${
             isDark
               ? 'text-neutral-400 hover:text-neutral-200'
               : 'text-neutral-500 hover:text-neutral-700'

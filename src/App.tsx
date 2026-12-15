@@ -123,8 +123,8 @@ function App() {
     <div
       className={`min-h-screen page-shell ${
         isDark
-          ? 'bg-gradient-to-br from-neutral-950 via-neutral-900 to-neutral-950 text-neutral-100'
-          : 'bg-gradient-to-br from-neutral-50 via-white to-neutral-100 text-neutral-900'
+          ? 'bg-linear-to-br from-neutral-950 via-neutral-900 to-neutral-950 text-neutral-100'
+          : 'bg-linear-to-br from-neutral-50 via-white to-neutral-100 text-neutral-900'
       }`}
     >
       <Header
@@ -194,7 +194,7 @@ function App() {
           isDark
             ? 'bg-neutral-900/80 hover:bg-neutral-800 ring-1 ring-white/10'
             : 'bg-white/90 hover:bg-neutral-100 ring-1 ring-neutral-200'
-        } hover:scale-[1.04] z-[100]`}
+        } hover:scale-[1.04] z-100`}
       >
         <LinkedInIcon size={24} className="text-primary-400" />
       </a>

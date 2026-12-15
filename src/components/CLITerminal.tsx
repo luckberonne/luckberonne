@@ -300,7 +300,7 @@ export function CLITerminal({
   const promptClass = isDark ? 'text-primary-300' : 'text-primary-700';
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-2 sm:p-4">
+    <div className="fixed inset-0 z-100 flex items-center justify-center p-2 sm:p-4">
       <div className="absolute inset-0 bg-neutral-950/70 modal-backdrop" onClick={onClose} />
       <div
         role="dialog"
@@ -330,7 +330,7 @@ export function CLITerminal({
 
         <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden px-3 sm:px-4 py-3 space-y-1">
           {lines.map((line, i) => (
-            <div key={i} className={`${lineClass[line.type]} break-words`}>
+            <div key={i} className={`${lineClass[line.type]} wrap-break-word`}>
               {line.type === 'cmd' ? (
                 <>
                   <span className={promptClass}>{PROMPT}</span> {line.text.slice(PROMPT.length + 1)}
@@ -361,7 +361,7 @@ export function CLITerminal({
               spellCheck={false}
               aria-label={t.cli.inputLabel}
               placeholder={`${DISPLAY[lang].about} (Tab)`}
-              className={`flex-1 min-w-0 bg-transparent outline-none placeholder:text-neutral-500/60 ${
+              className={`flex-1 min-w-0 bg-transparent outline-hidden placeholder:text-neutral-500/60 ${
                 isDark ? 'text-neutral-100' : 'text-neutral-900'
               }`}
             />

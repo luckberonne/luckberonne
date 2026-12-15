@@ -96,7 +96,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({
         {displayedExperiences.map((exp, index) => (
           <li key={index} className="relative pl-8">
             <span
-              className={`absolute -left-[9px] top-7 w-4 h-4 rounded-full ring-4 ${
+              className={`absolute left-[-9px] top-7 w-4 h-4 rounded-full ring-4 ${
                 index === 0
                   ? 'bg-primary-400 ring-primary-400/20'
                   : isDark
@@ -112,7 +112,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({
                 isDark
                   ? 'bg-surface-dark border border-white/10'
                   : 'bg-surface-light border border-neutral-200 '
-              } p-6 rounded-lg transition-all cursor-pointer hover:border-primary-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400`}
+              } p-6 rounded-lg transition-all cursor-pointer hover:border-primary-400/60 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-primary-400`}
               onClick={() => setSelectedExperience(exp)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {

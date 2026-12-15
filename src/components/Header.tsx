@@ -55,7 +55,7 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
         <h2 
           onClick={scrollToTop}
-          className={`text-lg sm:text-xl font-display font-semibold tracking-tight bg-gradient-to-r text-transparent bg-clip-text cursor-pointer hover:opacity-80 transition-opacity ${
+          className={`text-lg sm:text-xl font-display font-semibold tracking-tight bg-linear-to-r text-transparent bg-clip-text cursor-pointer hover:opacity-80 transition-opacity ${
             isDark
               ? 'from-primary-200 via-primary-400 to-primary-300'
               : 'from-primary-700 via-primary-600 to-primary-500'
@@ -92,7 +92,7 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
               isDark
                 ? 'bg-white/5 hover:bg-white/10 ring-1 ring-white/10'
                 : 'bg-neutral-900/5 hover:bg-neutral-900/10 ring-1 ring-neutral-200'
-            } transition-colors backdrop-blur-sm`}
+            } transition-colors backdrop-blur-xs`}
           >
             <Languages size={16} />
             <span className="ml-1 text-xs sm:text-sm">{lang.toUpperCase()}</span>
@@ -108,7 +108,7 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
               isDark
                 ? 'bg-white/5 hover:bg-white/10 ring-1 ring-white/10'
                 : 'bg-neutral-900/5 hover:bg-neutral-900/10 ring-1 ring-neutral-200'
-            } transition-colors backdrop-blur-sm`}
+            } transition-colors backdrop-blur-xs`}
           >
             {isDark ? <Sun size={16} /> : <Moon size={16} />}
           </button>
@@ -120,7 +120,7 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
               isDark
                 ? 'bg-white/5 hover:bg-white/10 ring-1 ring-white/10'
                 : 'bg-neutral-900/5 hover:bg-neutral-900/10 ring-1 ring-neutral-200'
-            } transition-colors backdrop-blur-sm`}
+            } transition-colors backdrop-blur-xs`}
           >
             <Terminal size={16} />
           </button>

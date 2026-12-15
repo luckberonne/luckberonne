@@ -32,8 +32,8 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
       <div
         className={`absolute inset-0 z-0 pointer-events-none ${
           isDark
-            ? 'bg-gradient-to-b from-neutral-950/60 via-neutral-950/20 to-neutral-950/10'
-            : 'bg-gradient-to-b from-white/70 via-white/40 to-white/20'
+            ? 'bg-linear-to-b from-neutral-950/60 via-neutral-950/20 to-neutral-950/10'
+            : 'bg-linear-to-b from-white/70 via-white/40 to-white/20'
         }`}
       ></div>
       <div
@@ -42,7 +42,7 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
       >
         <div className="floating">
           <h1
-            className={`text-6xl md:text-8xl font-display font-semibold mb-4 bg-gradient-to-r text-transparent bg-clip-text text-center ${
+            className={`text-6xl md:text-8xl font-display font-semibold mb-4 bg-linear-to-r text-transparent bg-clip-text text-center ${
               isDark
                 ? 'from-primary-200 via-primary-400 to-primary-600'
                 : 'from-primary-600 via-primary-500 to-primary-700'
