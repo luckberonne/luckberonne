@@ -9,7 +9,6 @@ import { LinkedInIcon } from './LinkedInIcon';
 import { LazyImage } from './LazyImage';
 import { Section } from './Section';
 import { careerYears, withYears } from '../data/career';
-import { slugify } from '../lib/sections';
 
 interface AboutProps {
   t: any;
@@ -33,7 +32,7 @@ export function About({ t, isDark }: AboutProps) {
   }`;
 
   return (
-    <Section id="about" slug={slugify(t.nav.about)} title={t.about} subtitle={t.sectionsUi.about} isDark={isDark}>
+    <Section id="about" label={t.nav.about} title={t.about} subtitle={t.sectionsUi.about} isDark={isDark}>
       <div
         className={`${
           isDark ? 'bg-surface-dark border border-white/10' : 'bg-surface-light border border-neutral-200'

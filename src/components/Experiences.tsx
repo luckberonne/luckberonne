@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import { ExternalLink } from 'lucide-react';
 import { Section } from './Section';
 import { ShowMoreButton } from './ShowMoreButton';
-import { slugify } from '../lib/sections';
 
 type Experience = {
   title: string;
@@ -90,7 +89,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({
   return (
     <Section
       id="experience"
-      slug={slugify(t.nav.experience)}
+      label={t.nav.experience}
       title={t.experience}
       subtitle={t.sectionsUi?.experience}
       isDark={isDark}

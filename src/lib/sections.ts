@@ -29,13 +29,3 @@ export function scrollToSection(id: string) {
   const top = el.getBoundingClientRect().top + window.scrollY - headerOffset;
   window.scrollTo({ top, behavior: 'smooth' });
 }
-
-/** "Sobre mí" -> "sobre-mi": para las rutas estilo terminal (~/sobre-mi) en el idioma activo. */
-export function slugify(label: string): string {
-  return label
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase()
-    .trim()
-    .replace(/\s+/g, '-');
-}

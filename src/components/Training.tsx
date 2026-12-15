@@ -4,7 +4,6 @@ import { getEducations, type EducationSource } from '../data/education';
 import { COURSES as courses } from '../data/courses';
 import { Section } from './Section';
 import { ShowMoreButton } from './ShowMoreButton';
-import { slugify } from '../lib/sections';
 
 interface TrainingProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -26,7 +25,7 @@ export function Training({ t, isDark }: TrainingProps) {
   return (
     <Section
       id="education"
-      slug={slugify(t.nav.training)}
+      label={t.nav.training}
       title={t.sectionsUi.trainingTitle}
       subtitle={t.sectionsUi.trainingSubtitle}
       isDark={isDark}

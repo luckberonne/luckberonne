@@ -10,8 +10,8 @@ const INDEX: Record<string, string> = {
 
 interface SectionProps {
   id: string;
-  /** Texto de la ruta estilo terminal (~/slug), traducido. Por defecto el id. */
-  slug?: string;
+  /** Nombre de la sección en el idioma activo (igual al del menú / encabezado). Por defecto el id. */
+  label?: string;
   title: string;
   subtitle?: string;
   isDark: boolean;
@@ -27,7 +27,7 @@ interface SectionProps {
 /** Shared shell so every section has the same spacing, heading and layout rhythm. */
 export function Section({
   id,
-  slug,
+  label,
   title,
   subtitle,
   isDark,
@@ -43,7 +43,7 @@ export function Section({
           isDark ? 'text-primary-300' : 'text-primary-700'
         }`}
       >
-        {INDEX[id] ?? '00'} <span className="opacity-50">/</span> ~/{slug ?? id}
+        {INDEX[id] ?? '00'} <span className="opacity-50">/</span> {label ?? id}
       </p>
       <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">{title}</h2>
       {subtitle && (

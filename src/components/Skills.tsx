@@ -1,6 +1,5 @@
 import { SKILL_CATEGORIES } from '../data/skills';
 import { Section } from './Section';
-import { slugify } from '../lib/sections';
 
 interface SkillsProps {
   t: any;
@@ -11,7 +10,7 @@ export function Skills({ t, isDark }: SkillsProps) {
   return (
     <Section
       id="skills"
-      slug={slugify(t.nav.skills)}
+      label={t.nav.skills}
       title={t.skills.title}
       subtitle={t.sectionsUi.skills}
       isDark={isDark}
