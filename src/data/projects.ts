@@ -318,5 +318,96 @@ export function getProjects(t: Translation): Project[] {
       githubUrl: 'https://github.com/luckberonne/CapitanKrik',
       technologies: ['.NET', 'WPF', 'Windows app', 'Firebase', 'SQL Server'],
     },
+    {
+      title: 'conductor',
+      description:
+        t.projectsData[27]?.description ||
+        'Orquestador de agentes locales (Claude Code / OpenCode) controlado desde Telegram.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/conductor',
+      technologies: ['Python', 'Telegram', 'Claude Code', 'OpenCode'],
+    },
+    {
+      title: 'kde-plasma-widgets',
+      description:
+        t.projectsData[28]?.description ||
+        'Reloj panorámico y monitor del sistema para KDE Plasma 6.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/kde-plasma-widgets',
+      technologies: ['QML', 'KDE Plasma 6', 'Plasmoid'],
+    },
+    {
+      title: 'fondo-animado',
+      description:
+        t.projectsData[29]?.description ||
+        'Fondos de escritorio animados para KDE Plasma 6: video, imágenes, escenas con shaders y fondos web con la API de Wallpaper Engine.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/fondo-animado',
+      technologies: ['QML', 'KDE Plasma 6', 'Shaders', 'Wallpaper Engine'],
+    },
+    {
+      title: 'giftkeeper',
+      description:
+        t.projectsData[30]?.description ||
+        'Servidor MCP para Alexa+ que recuerda a quiénes les regalás y evita repetir un regalo.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/giftkeeper',
+      technologies: ['TypeScript', 'MCP', 'Alexa+'],
+    },
+    {
+      title: 'mini-jev',
+      description:
+        t.projectsData[31]?.description ||
+        'Clasificador de comandos de shell de una sola pasada (solo lectura / reversible / destructivo).',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/mini-jev',
+      technologies: ['Python', 'CLI', 'Seguridad'],
+    },
+    {
+      title: 'learning-accelerator',
+      description:
+        t.projectsData[32]?.description ||
+        'Acelerador de aprendizaje autónomo 100% local con LangGraph, Langfuse, Ollama, MCP, A2A y DeepEval.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/learning-accelerator',
+      technologies: ['Python', 'LangGraph', 'Langfuse', 'Ollama', 'MCP', 'A2A', 'DeepEval'],
+    },
+    {
+      title: 'Makeos',
+      description:
+        t.projectsData[33]?.description ||
+        'Servicio web en ASP.NET Core que extrae el texto de archivos PDF con la posición de cada palabra y lo devuelve en JSON.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/Makeos',
+      technologies: ['C#', 'ASP.NET Core', 'PDF', 'JSON'],
+    },
+    {
+      title: 'NotiPrice_Worker',
+      description:
+        t.projectsData[34]?.description ||
+        'Worker que monitorea precios y procesa notificaciones y alertas de cambios de forma automática.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/NotiPrice_Worker',
+      technologies: ['C#', '.NET', 'Worker'],
+    },
+    {
+      title: 'MiDineroXD',
+      description:
+        t.projectsData[35]?.description ||
+        'Herramienta que extrae el valor neto de tu sueldo desde un archivo y lo convierte automáticamente a dólares.',
+      image: defaultImageUrl,
+      githubUrl: 'https://github.com/luckberonne/MiDineroXD',
+      technologies: ['C#', '.NET', 'USD'],
+    },
+    {
+      title: 'Piel Morena',
+      description:
+        t.projectsData[36]?.description ||
+        'Sitio de una librería cristiana y papelería personalizada.',
+      image: defaultImageUrl,
+      demoUrl: 'https://piel-morena.vercel.app',
+      githubUrl: 'https://github.com/luckberonne/PielMorena',
+      technologies: ['TypeScript', 'Vercel'],
+    },
   ];
 }

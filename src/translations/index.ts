@@ -194,6 +194,46 @@ export const translations = {
         description:
           'Observability system for LLM agents in production: self-correction loop with LangGraph, tracing with Langfuse (self-hosted, local persistence). Stack: LangGraph + Langfuse + FastAPI + Docker.',
       },
+      {
+        title: 'conductor',
+        description: 'Orchestrator for local agents (Claude Code / OpenCode) controlled through Telegram.',
+      },
+      {
+        title: 'kde-plasma-widgets',
+        description: 'Panoramic clock and system monitor for KDE Plasma 6.',
+      },
+      {
+        title: 'fondo-animado',
+        description: 'Animated desktop wallpapers for KDE Plasma 6: video, images, shader scenes and web wallpapers using the Wallpaper Engine API.',
+      },
+      {
+        title: 'giftkeeper',
+        description: 'Alexa+ MCP server that remembers the people you buy gifts for and never lets you repeat a gift.',
+      },
+      {
+        title: 'mini-jev',
+        description: 'Single-pass shell command classifier (read-only / reversible / destructive).',
+      },
+      {
+        title: 'learning-accelerator',
+        description: '100% local autonomous learning accelerator built with LangGraph, Langfuse, Ollama, MCP, A2A and DeepEval.',
+      },
+      {
+        title: 'Makeos',
+        description: 'ASP.NET Core web service that extracts text from PDF files, with each word position, and returns it as JSON.',
+      },
+      {
+        title: 'NotiPrice_Worker',
+        description: 'Worker that monitors prices and automatically processes change notifications and alerts.',
+      },
+      {
+        title: 'MiDineroXD',
+        description: 'Tool that extracts the net value of your salary from a file and automatically converts it to US dollars.',
+      },
+      {
+        title: 'Piel Morena',
+        description: 'Website for a Christian bookstore and custom stationery shop.',
+      },
     ],
     experiencesData: [
       {
@@ -453,6 +493,46 @@ export const translations = {
         title: 'observe-llm',
         description:
           'Sistema de observabilidad para agentes LLM en producción: bucle de auto-corrección con LangGraph, trazado con Langfuse (self-hosted, persistencia local). Stack: LangGraph + Langfuse + FastAPI + Docker.',
+      },
+      {
+        title: 'conductor',
+        description: 'Orquestador de agentes locales (Claude Code / OpenCode) controlado desde Telegram.',
+      },
+      {
+        title: 'kde-plasma-widgets',
+        description: 'Reloj panorámico y monitor del sistema para KDE Plasma 6.',
+      },
+      {
+        title: 'fondo-animado',
+        description: 'Fondos de escritorio animados para KDE Plasma 6: video, imágenes, escenas con shaders y fondos web con la API de Wallpaper Engine.',
+      },
+      {
+        title: 'giftkeeper',
+        description: 'Servidor MCP para Alexa+ que recuerda a quiénes les regalás y evita repetir un regalo.',
+      },
+      {
+        title: 'mini-jev',
+        description: 'Clasificador de comandos de shell de una sola pasada (solo lectura / reversible / destructivo).',
+      },
+      {
+        title: 'learning-accelerator',
+        description: 'Acelerador de aprendizaje autónomo 100% local con LangGraph, Langfuse, Ollama, MCP, A2A y DeepEval.',
+      },
+      {
+        title: 'Makeos',
+        description: 'Servicio web en ASP.NET Core que extrae el texto de archivos PDF con la posición de cada palabra y lo devuelve en JSON.',
+      },
+      {
+        title: 'NotiPrice_Worker',
+        description: 'Worker que monitorea precios y procesa notificaciones y alertas de cambios de forma automática.',
+      },
+      {
+        title: 'MiDineroXD',
+        description: 'Herramienta que extrae el valor neto de tu sueldo desde un archivo y lo convierte automáticamente a dólares.',
+      },
+      {
+        title: 'Piel Morena',
+        description: 'Sitio de una librería cristiana y papelería personalizada.',
       },
     ],
     experiencesData: [
