@@ -89,8 +89,7 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
           <div className="social-icon-wrapper">
             <a
               href={t.linkCV}
-              target="_blank"
-              rel="noopener noreferrer"
+              download
               aria-label={lang === 'en' ? 'Download CV' : 'Descargar CV'}
               className={`social-icon ${isDark
                   ? 'text-neutral-300 hover:text-primary-300'

@@ -87,7 +87,7 @@ export function About({ t, isDark }: AboutProps) {
             </dl>
 
             <div className="mt-6 flex flex-wrap gap-2.5">
-              <a href={t.linkCV} target="_blank" rel="noopener noreferrer" className={button}>
+              <a href={t.linkCV} download className={button}>
                 <Download size={15} /> {f.cv}
               </a>
               <a

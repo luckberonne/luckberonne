@@ -1,7 +1,7 @@
 export const translations = {
   en: {
     role: 'Senior Fullstack Developer · Systems Analyst',
-    linkCV: 'https://drive.google.com/file/d/1GbHLgY9EYl5T_7nqnCD6j-2VLLJk9Hj9/view?usp=sharing',
+    linkCV: 'https://drive.usercontent.google.com/download?id=1GbHLgY9EYl5T_7nqnCD6j-2VLLJk9Hj9&export=download',
     nav: {
       experience: 'Experience',
       projects: 'Projects',
@@ -335,7 +335,7 @@ export const translations = {
   },
   es: {
     role: 'Desarrollador Fullstack Senior · Analista en Sistemas',
-    linkCV: 'https://drive.google.com/file/d/1kcC29pbk5ZtwEvcGqzZVHM4KmzD0RnYC/view?usp=sharing',
+    linkCV: 'https://drive.usercontent.google.com/download?id=1kcC29pbk5ZtwEvcGqzZVHM4KmzD0RnYC&export=download',
     nav: {
       experience: 'Experiencia',
       projects: 'Proyectos',
