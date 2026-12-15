@@ -82,6 +82,8 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    /* Sin zoom por pellizco ni doble toque en pantallas táctiles (el scroll sigue igual). */
+    touch-action: pan-x pan-y;
   }
 
   body {

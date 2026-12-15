@@ -65,11 +65,15 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
             Lucas Ariel Beronne
           </h2>
           {/* En pantallas chicas el menú se oculta: se muestra la sección actual bajo el nombre. */}
-          <p
-            aria-live="polite"
-            className={`md:hidden font-mono text-[11px] leading-none mt-1 h-3 truncate transition-opacity duration-200 ${
-              active ? 'opacity-100' : 'opacity-0'
-            } ${isDark ? 'text-primary-300' : 'text-primary-700'}`}
+          <button
+            type="button"
+            tabIndex={active ? 0 : -1}
+            aria-hidden={!active}
+            onClick={() => active && scrollToSection(active)}
+            aria-label={active ? navLabels[active as (typeof NAV_IDS)[number]] : undefined}
+            className={`md:hidden block max-w-full text-left font-mono text-[11px] leading-none py-1 truncate transition-all duration-200 ${
+              active ? 'max-h-5 opacity-100' : 'max-h-0 py-0 opacity-0 pointer-events-none'
+            } ${isDark ? 'text-primary-300 active:text-primary-100' : 'text-primary-700 active:text-primary-900'}`}
           >
             {active && (
               <>
@@ -78,7 +82,7 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
                 {navLabels[active as (typeof NAV_IDS)[number]]}
               </>
             )}
-          </p>
+          </button>
         </div>
         <nav className="hidden md:flex items-center gap-1" aria-label="Sections">
           {NAV_IDS.map((id) => (
