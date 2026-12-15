@@ -2,13 +2,15 @@
 
 # Lucas Beronne
 
-### Fullstack Senior Developer · Solutions Architect
+### Senior Fullstack Developer · Systems Analyst
 
 🇦🇷 Argentina · Open to Remote
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-lucas--beronne-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/lucas-beronne/)
-[![Portfolio](https://img.shields.io/badge/Portfolio-lucasberonne.com.ar-FF6B35?style=for-the-badge&logo=globe&logoColor=white)](https://www.lucasberonne.com.ar)
+[![Portfolio](https://img.shields.io/badge/Portfolio-lucasberonne.com.ar-22D3EE?style=for-the-badge&logo=googlechrome&logoColor=white)](https://www.lucasberonne.com.ar)
 [![Email](https://img.shields.io/badge/Email-contact-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:lucasberonne@gmail.com)
+
+[Versión en español](README.md)
 
 </div>
 
@@ -16,7 +18,7 @@
 
 ## About Me
 
-Fullstack Senior Developer with over 5 years of experience building solutions that combine solid backend architecture with modern frontend development. I'm passionate about optimizing performance, applying clean architecture principles, and automating deployments to deliver high-quality software.
+Senior Fullstack Developer with over 7 years of experience building solutions that combine solid backend architecture with modern frontend development. These days I also work with **AI agents**: I design and build conversational assistants and tool-driven workflows (MCP, LangGraph, Claude Code), including a consultative foreign-trade agent for bank clients. I care about clean architecture, performance, and automating deployments to deliver high-quality software.
 
 ---
 
@@ -26,7 +28,9 @@ Fullstack Senior Developer with over 5 years of experience building solutions th
 
 ![.NET Core](https://img.shields.io/badge/.NET_Core-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=node.js&logoColor=white)
-![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=java&logoColor=white)
+![NestJS](https://img.shields.io/badge/NestJS-E0234E?style=flat-square&logo=nestjs&logoColor=white)
+![Java](https://img.shields.io/badge/Java-007396?style=flat-square&logo=openjdk&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 
 **Frontend**
 
@@ -36,7 +40,16 @@ Fullstack Senior Developer with over 5 years of experience building solutions th
 ![Astro](https://img.shields.io/badge/Astro-FF5D01?style=flat-square&logo=astro&logoColor=white)
 ![Blazor](https://img.shields.io/badge/Blazor-512BD4?style=flat-square&logo=dotnet&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
+
+**AI & Agents**
+
+![Claude Code](https://img.shields.io/badge/Claude_Code-D97757?style=flat-square&logo=anthropic&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-000000?style=flat-square&logo=modelcontextprotocol&logoColor=white)
+![LangGraph](https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square&logo=langchain&logoColor=white)
+![Langfuse](https://img.shields.io/badge/Langfuse-0A0A0A?style=flat-square&logo=langfuse&logoColor=white)
+![Ollama](https://img.shields.io/badge/Ollama-000000?style=flat-square&logo=ollama&logoColor=white)
+![Gemini API](https://img.shields.io/badge/Gemini_API-8E75B2?style=flat-square&logo=googlegemini&logoColor=white)
 
 **Databases**
 
@@ -62,11 +75,25 @@ Fullstack Senior Developer with over 5 years of experience building solutions th
 
 ## Focus
 
-My repositories are focused on:  
-- Scalable and secure REST APIs  
-- CI/CD pipeline automation  
-- Performance optimization and monitoring  
-- Frontend applications with high maintainability and user experience
+- Scalable and secure REST APIs
+- AI agents and LLM-powered automation
+- CI/CD pipelines and deployment automation
+- Performance, observability and monitoring
+- Maintainable frontends with a good user experience
+
+---
+
+## Featured Projects
+
+- **[HubScrum](https://hubscrum.lucera.dedyn.io/)**: instant tools for agile teams, no sign-up: Planning Poker, retros, daily timer and more.
+- **[Radar Normativo](https://github.com/luckberonne/RadarNormativo)**: tracking regulatory changes in foreign trade. [Visit site](https://rnormativo.com.ar/).
+- **[observe-llm](https://github.com/luckberonne/observe-llm)**: observability for LLM agents in production, with a self-correction loop (LangGraph + Langfuse).
+- **[conductor](https://github.com/luckberonne/conductor)**: orchestrator for local agents (Claude Code / OpenCode) controlled through Telegram.
+- **[MCPrompt](https://github.com/luckberonne/MCPrompt)**: MCP server that finds and inserts the best-fitting Copilot chat mode for your code.
+- **[HistoricMD](https://github.com/luckberonne/HistoricMD)**: VS Code extension to browse a file's commit history.
+- **[Kytame](https://github.com/luckberonne/Kytame)**: real-time Taekwondo scoreboard built with SignalR.
+
+There is more in the [portfolio](https://www.lucasberonne.com.ar) and in my [repositories](https://github.com/luckberonne?tab=repositories).
 
 ---
 
@@ -77,11 +104,12 @@ My repositories are focused on:
 ![CQRS](https://img.shields.io/badge/CQRS-FF6B35?style=flat-square)
 ![Event Sourcing](https://img.shields.io/badge/Event_Sourcing-4E98CD?style=flat-square)
 ![Clean Architecture](https://img.shields.io/badge/Clean_Architecture-512BD4?style=flat-square)
+![AI Agents](https://img.shields.io/badge/AI_Agents-D97757?style=flat-square)
 
 ---
 
 <div align="center">
 
-*Sharing clean code, documenting solutions, and building amazing things together.*
+*Sharing clean code, documenting solutions and building great things together.*
 
 </div>

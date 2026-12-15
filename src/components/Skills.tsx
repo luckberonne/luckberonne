@@ -1,4 +1,3 @@
-import { Cpu } from 'lucide-react';
 import { SKILL_CATEGORIES } from '../data/skills';
 import { Section } from './Section';
 
@@ -11,7 +10,6 @@ export function Skills({ t, isDark }: SkillsProps) {
   return (
     <Section
       id="skills"
-      icon={Cpu}
       title={t.skills.title}
       subtitle={t.sectionsUi.skills}
       isDark={isDark}
@@ -20,11 +18,11 @@ export function Skills({ t, isDark }: SkillsProps) {
         {Object.entries(SKILL_CATEGORIES).map(([category, skills]) => (
           <div
             key={category}
-            className={`skill-card ${
+            className={`skill-card ${category === 'ai' ? 'sm:col-span-2' : ''} ${
               isDark
                 ? 'bg-surface-dark border border-white/10'
-                : 'bg-surface-light border border-neutral-200 shadow-lg'
-            } p-5 rounded-2xl hover:shadow-xl transition-all`}
+                : 'bg-surface-light border border-neutral-200 '
+            } p-5 rounded-lg  transition-all`}
           >
             <h3 className="text-lg font-display font-semibold text-primary-300 mb-4">
               {t.skills[category]}

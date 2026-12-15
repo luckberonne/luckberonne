@@ -139,8 +139,10 @@ function App() {
           isVisible={isVisible}
           setIsVisible={setIsVisible}
           t={t}
+          lang={lang}
         />
       </section>
+      <About t={t} isDark={isDark} />
       <Experiences
         isDark={isDark}
         t={{
@@ -156,7 +158,6 @@ function App() {
       <Projects t={t} isDark={isDark} />
       <Skills t={t} isDark={isDark} />
       <Training t={t} isDark={isDark} />
-      <About t={t} isDark={isDark} />
 
       {/* Footer */}
       <footer

@@ -47,6 +47,7 @@ export default {
       fontFamily: {
         display: ['"Space Grotesk"', 'ui-sans-serif', 'system-ui'],
         sans: ['"IBM Plex Sans"', 'ui-sans-serif', 'system-ui'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       backgroundImage: {
         'gradient-primary': 'linear-gradient(110deg, #a5f3fc 0%, #22d3ee 45%, #0e7490 100%)',

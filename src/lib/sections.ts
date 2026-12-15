@@ -1,11 +1,11 @@
 const SECTION_ALIASES: Record<string, string[]> = {
   hero: ['hero', 'inicio', 'home', 'top'],
+  about: ['about', 'sobre-mi', 'sobre-mí', 'acerca'],
   experience: ['experience', 'experiencia', 'exp'],
   projects: ['projects', 'proyectos', 'proj'],
   skills: ['skills', 'habilidades', 'stack'],
   courses: ['courses', 'cursos', 'certifications', 'certificaciones'],
   education: ['education', 'educacion', 'educación', 'edu'],
-  about: ['about', 'sobre-mi', 'sobre-mí', 'acerca'],
 };
 
 export const SECTION_IDS = Object.keys(SECTION_ALIASES);

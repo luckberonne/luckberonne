@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { GraduationCap, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { getEducations, type EducationSource } from '../data/education';
 import { COURSES as courses } from '../data/courses';
 import { Section } from './Section';
+import { ShowMoreButton } from './ShowMoreButton';
 
 interface TrainingProps {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -17,14 +18,13 @@ export function Training({ t, isDark }: TrainingProps) {
 
   const card = isDark
     ? 'bg-surface-dark border border-white/10'
-    : 'bg-surface-light border border-neutral-200 shadow-lg';
+    : 'bg-surface-light border border-neutral-200 ';
   const muted = isDark ? 'text-neutral-300' : 'text-neutral-600';
   const link = `${muted} hover:text-primary-300 transition-colors inline-flex items-center gap-1 animated-underline`;
 
   return (
     <Section
       id="education"
-      icon={GraduationCap}
       title={t.sectionsUi.trainingTitle}
       subtitle={t.sectionsUi.trainingSubtitle}
       isDark={isDark}
@@ -36,7 +36,7 @@ export function Training({ t, isDark }: TrainingProps) {
             {t.education}
           </h3>
           {educations.map((edu, index) => (
-            <div key={index} className={`${card} p-5 rounded-2xl`}>
+            <div key={index} className={`${card} p-5 rounded-lg`}>
               <h4 className="text-lg font-display font-semibold text-primary-300">{edu.title}</h4>
               <div className="flex flex-wrap items-center gap-x-2 mb-2">
                 <a
@@ -60,7 +60,7 @@ export function Training({ t, isDark }: TrainingProps) {
             {t.sectionsUi.coursesTitle}
           </h3>
           {shown.map((course, index) => (
-            <div key={index} className={`${card} p-5 rounded-2xl`}>
+            <div key={index} className={`${card} p-5 rounded-lg`}>
               <h4 className="text-lg font-display font-semibold text-primary-300">{course.name}</h4>
               <div className="flex flex-wrap items-center gap-x-2 mb-2">
                 {course.platformUrl ? (
@@ -96,22 +96,12 @@ export function Training({ t, isDark }: TrainingProps) {
             </div>
           ))}
           {courses.length > 4 && (
-            <button
+            <ShowMoreButton
+              isDark={isDark}
+              expanded={showAll}
               onClick={() => setShowAll(!showAll)}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold transition-colors ${
-                isDark ? 'bg-neutral-800/70 hover:bg-neutral-700/80' : 'bg-neutral-200 hover:bg-neutral-300'
-              }`}
-            >
-              {showAll ? (
-                <>
-                  {t.showLess} <ChevronUp size={18} />
-                </>
-              ) : (
-                <>
-                  {t.showMore} <ChevronDown size={18} />
-                </>
-              )}
-            </button>
+              label={showAll ? t.showLess : t.showMore}
+            />
           )}
         </div>
       </div>

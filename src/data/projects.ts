@@ -60,7 +60,7 @@ export type Project = {
   unmaintained?: boolean;
 };
 
-const defaultImageUrl =
+export const defaultImageUrl =
   'https://images.unsplash.com/photo-1597733336794-12d05021d510?auto=format&fit=crop&q=80&w=800';
 
 /** Single source of truth for project data — used by the Projects section and the CLI. */

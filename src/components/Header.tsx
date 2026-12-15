@@ -3,7 +3,7 @@ import { Sun, Moon, Languages, Terminal } from 'lucide-react';
 import { scrollToSection } from '../lib/sections';
 import { useActiveSection } from '../lib/useActiveSection';
 
-const NAV_IDS = ['experience', 'projects', 'skills', 'education', 'about'] as const;
+const NAV_IDS = ['about', 'experience', 'projects', 'skills', 'education'] as const;
 
 interface HeaderProps {
   isDark: boolean;

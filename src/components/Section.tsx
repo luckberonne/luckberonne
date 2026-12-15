@@ -1,9 +1,15 @@
-import type { LucideIcon } from 'lucide-react';
 import type { ReactNode } from 'react';
+
+const INDEX: Record<string, string> = {
+  about: '01',
+  experience: '02',
+  projects: '03',
+  skills: '04',
+  education: '05',
+};
 
 interface SectionProps {
   id: string;
-  icon: LucideIcon;
   title: string;
   subtitle?: string;
   isDark: boolean;
@@ -19,7 +25,6 @@ interface SectionProps {
 /** Shared shell so every section has the same spacing, heading and layout rhythm. */
 export function Section({
   id,
-  icon: Icon,
   title,
   subtitle,
   isDark,
@@ -30,16 +35,16 @@ export function Section({
 }: SectionProps) {
   const heading = (
     <div>
-      <div
-        className={`inline-flex items-center justify-center w-11 h-11 rounded-xl mb-4 ${
-          isDark ? 'bg-primary-400/10 text-primary-300' : 'bg-primary-600/10 text-primary-700'
+      <p
+        className={`font-mono text-xs tracking-wider mb-4 ${
+          isDark ? 'text-primary-300' : 'text-primary-700'
         }`}
       >
-        <Icon size={22} />
-      </div>
+        {INDEX[id] ?? '00'} <span className="opacity-50">/</span> ~/{id}
+      </p>
       <h2 className="text-3xl sm:text-4xl font-display font-bold tracking-tight">{title}</h2>
       {subtitle && (
-        <p className={`mt-2 ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>{subtitle}</p>
+        <p className={`mt-3 ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>{subtitle}</p>
       )}
     </div>
   );
@@ -47,11 +52,15 @@ export function Section({
   return (
     <section
       id={id}
-      className={`py-20 px-4 ${
+      className={`py-16 px-4 ${
         alt ? (isDark ? 'bg-surface-dark-alt' : 'bg-surface-light-alt') : ''
       }`}
     >
-      <div className="max-w-6xl mx-auto">
+      <div
+        className={`max-w-6xl mx-auto border-t pt-10 ${
+          isDark ? 'border-white/15' : 'border-neutral-300'
+        }`}
+      >
         {layout === 'split' ? (
           <div className="grid lg:grid-cols-[280px_1fr] gap-8 lg:gap-14">
             <div className="lg:sticky lg:top-28 lg:self-start space-y-6">

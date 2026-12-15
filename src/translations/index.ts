@@ -1,6 +1,6 @@
 export const translations = {
   en: {
-    role: 'Senior Software Developer | Crafting Digital Experiences',
+    role: 'Senior Fullstack Developer · Systems Analyst',
     linkCV: 'https://drive.google.com/file/d/1GbHLgY9EYl5T_7nqnCD6j-2VLLJk9Hj9/view?usp=sharing',
     nav: {
       experience: 'Experience',
@@ -16,6 +16,17 @@ export const translations = {
       trainingSubtitle: 'Degrees, courses and certifications.',
       trainingTitle: 'Education & Training',
       about: 'A bit of context.',
+      aboutFacts: {
+        experience: 'experience',
+        experienceUnit: 'years',
+        stack: 'stack',
+        stackValue: '.NET · React · TypeScript · AI agents',
+        location: 'location',
+        locationValue: 'Argentina · remote',
+        role: 'role',
+        roleValue: 'Systems Analyst & Programmer · IT',
+        cv: 'Download CV',
+      },
       coursesTitle: 'Courses & certifications',
     },
     projectsUi: {
@@ -34,6 +45,7 @@ export const translations = {
     projects: 'Portfolio Projects',
     skills: {
       title: 'Technical Skills',
+      ai: 'AI & Agents',
       frontend: 'Frontend Development',
       backend: 'Backend Development',
       database: 'Database Management',
@@ -45,12 +57,12 @@ export const translations = {
     viewProject: 'Live Demo',
     viewCode: 'Source Code',
     viewCertificate: 'Certificate',
-    showMore: 'Show More',
-    showLess: 'Show Less',
+    showMore: 'Show more',
+    showLess: 'Show less',
     close: 'Close',
     allRightsReserved: 'All rights reserved.',
     aboutText:
-      "I am a dedicated full-stack developer with over 5 years of experience delivering innovative solutions. I thrive on solving complex problems and continuously learning new technologies to stay ahead in the ever-evolving field of software development.",
+      "I am a dedicated full-stack developer with over {years} years of experience delivering innovative solutions. I thrive on solving complex problems and continuously learning new technologies to stay ahead in the ever-evolving field of software development.",
     experienceDetails: {
       responsibilities: 'Core Responsibilities',
       technologies: 'Technologies Utilized',
@@ -260,8 +272,10 @@ export const translations = {
         title: 'SR Developer',
         company: 'Banco Galicia',
         period: '2024 - PRESENT',
-        description: 'Development of .NET solutions to optimize banking systems and digital services.',
+        description:
+          'Development of .NET solutions for banking systems and digital services, and creation of a conversational advisory agent for foreign trade (Comex) clients.',
         responsibilities: [
+          'Creation of a conversational, consultative AI agent that guides foreign trade (Comex) clients.',
           'Development and maintenance of .NET applications.',
           'Development and maintenance of React applications.',
           'Optimization of banking systems and processes.',
@@ -314,13 +328,13 @@ export const translations = {
       {
         title: 'Systems Analyst',
         institution: 'ORT Argentina',
-        period: '2025 - Present',
+        period: '2024 - 2026 · Graduated',
         description: 'Technical training in programming and application development.',
       },
     ],
   },
   es: {
-    role: 'Desarrollador de Software Senior | Creando Experiencias Digitales',
+    role: 'Desarrollador Fullstack Senior · Analista en Sistemas',
     linkCV: 'https://drive.google.com/file/d/1kcC29pbk5ZtwEvcGqzZVHM4KmzD0RnYC/view?usp=sharing',
     nav: {
       experience: 'Experiencia',
@@ -336,6 +350,17 @@ export const translations = {
       trainingSubtitle: 'Carreras, cursos y certificaciones.',
       trainingTitle: 'Formación',
       about: 'Un poco de contexto.',
+      aboutFacts: {
+        experience: 'experiencia',
+        experienceUnit: 'años',
+        stack: 'stack',
+        stackValue: '.NET · React · TypeScript · Agentes de IA',
+        location: 'ubicación',
+        locationValue: 'Argentina · remoto',
+        role: 'rol',
+        roleValue: 'Analista Programador en Sistemas · IT',
+        cv: 'Descargar CV',
+      },
       coursesTitle: 'Cursos y certificaciones',
     },
     projectsUi: {
@@ -354,6 +379,7 @@ export const translations = {
     projects: 'Proyectos del Portafolio',
     skills: {
       title: 'Habilidades Técnicas',
+      ai: 'IA y Agentes',
       frontend: 'Desarrollo Frontend',
       backend: 'Desarrollo Backend',
       database: 'Gestión de Bases de Datos',
@@ -365,12 +391,12 @@ export const translations = {
     viewProject: 'Demo en Vivo',
     viewCode: 'Código Fuente',
     viewCertificate: 'Certificado',
-    showMore: 'Ver Más',
-    showLess: 'Ver Menos',
+    showMore: 'Ver más',
+    showLess: 'Ver menos',
     close: 'Cerrar',
     allRightsReserved: 'Todos los derechos reservados.',
     aboutText:
-      'Soy un desarrollador full-stack comprometido con más de 5 años de experiencia ofreciendo soluciones innovadoras. Me apasiona resolver problemas complejos y aprender constantemente nuevas tecnologías para mantenerme a la vanguardia en el campo del desarrollo de software.',
+      'Soy un desarrollador full-stack comprometido con más de {years} años de experiencia ofreciendo soluciones innovadoras. Me apasiona resolver problemas complejos y aprender constantemente nuevas tecnologías para mantenerme a la vanguardia en el campo del desarrollo de software.',
     experienceDetails: {
       responsibilities: 'Responsabilidades Clave',
       technologies: 'Tecnologías Utilizadas',
@@ -580,8 +606,10 @@ export const translations = {
         title: 'SR Developer',
         company: 'Banco Galicia',
         period: '2024 - ACTUALIDAD',
-        description: 'Desarrollo de soluciones .NET para optimizar sistemas bancarios y servicios digitales.',
+        description:
+          'Desarrollo de soluciones .NET para sistemas bancarios y servicios digitales, y creación de un agente conversacional consultivo de comercio exterior (Comex) para clientes.',
         responsibilities: [
+          'Creación de un agente conversacional consultivo de comercio exterior (Comex) para clientes del banco.',
           'Desarrollo y mantenimiento de aplicaciones en .NET.',
           'Desarrollo y mantenimiento de aplicaciones con React.',
           'Optimización de sistemas y procesos bancarios.',
@@ -634,7 +662,7 @@ export const translations = {
       {
         title: 'Analista en Sistemas',
         institution: 'ORT Argentina',
-        period: '2025 - Actualidad',
+        period: '2024 - 2026 · Recibido',
         description: 'Formación técnica en programación y desarrollo de aplicaciones.',
       },
     ],

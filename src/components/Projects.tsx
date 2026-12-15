@@ -1,9 +1,11 @@
 import { useState } from 'react';
-import { Code2, ExternalLink } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
 import { Section } from './Section';
+import { ShowMoreButton } from './ShowMoreButton';
 import { LazyImage } from './LazyImage';
-import { getProjects, type Project, type ProjectCategory } from '../data/projects';
+import { getProjects, defaultImageUrl, type Project, type ProjectCategory } from '../data/projects';
+import { ProjectCover } from './ProjectCover';
 
 interface ProjectsProps {
   t: any;
@@ -47,17 +49,25 @@ export function Projects({ t, isDark }: ProjectsProps) {
           isDark
             ? 'bg-surface-dark border border-white/10 hover:border-primary-400/50'
             : 'bg-surface-light border border-neutral-200 hover:border-primary-500/50'
-        } rounded-2xl shadow-lg overflow-hidden group flex flex-col h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
+        } rounded-lg  overflow-hidden group flex flex-col h-full transition-all duration-300 hover:border-primary-400/60`}
       >
         <div className="relative aspect-video overflow-hidden">
-          <LazyImage
-            src={project.image}
-            webpSrc={project.imageWebp}
-            alt={project.title}
-            className="block w-full h-full"
-            imgClassName="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-[1.04]"
-            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-          />
+          {project.image === defaultImageUrl ? (
+            <ProjectCover
+              title={project.title}
+              technologies={project.technologies}
+              isDark={isDark}
+            />
+          ) : (
+            <LazyImage
+              src={project.image}
+              webpSrc={project.imageWebp}
+              alt={project.title}
+              className="block w-full h-full"
+              imgClassName="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-[1.04]"
+              sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            />
+          )}
           <span
             className={`absolute top-3 left-3 text-xs px-2.5 py-1 rounded-full border backdrop-blur ${
               isDark
@@ -88,7 +98,7 @@ export function Projects({ t, isDark }: ProjectsProps) {
             {techs.map((tech) => (
               <span
                 key={tech}
-                className={`px-2.5 py-0.5 rounded-full text-xs ${
+                className={`px-2 py-0.5 text-xs font-mono rounded text-xs ${
                   isDark ? 'bg-neutral-800 text-neutral-300' : 'bg-neutral-100 text-neutral-700'
                 }`}
               >
@@ -97,7 +107,7 @@ export function Projects({ t, isDark }: ProjectsProps) {
             ))}
             {extra > 0 && (
               <span
-                className={`px-2.5 py-0.5 rounded-full text-xs ${
+                className={`px-2 py-0.5 text-xs font-mono rounded text-xs ${
                   isDark ? 'bg-neutral-800 text-neutral-400' : 'bg-neutral-100 text-neutral-500'
                 }`}
               >
@@ -139,7 +149,6 @@ export function Projects({ t, isDark }: ProjectsProps) {
   return (
     <Section
       id="projects"
-      icon={Code2}
       title={t.projects}
       subtitle={t.projectsUi.subtitle}
       isDark={isDark}
@@ -155,7 +164,7 @@ export function Projects({ t, isDark }: ProjectsProps) {
                 type="button"
                 aria-pressed={active}
                 onClick={() => selectFilter(f)}
-                className={`px-3.5 py-2 rounded-full text-sm border transition-colors ${
+                className={`px-3 py-1.5 rounded font-mono text-sm border transition-colors ${
                   active
                     ? 'bg-primary-400 text-neutral-950 border-transparent font-semibold'
                     : isDark
@@ -173,19 +182,11 @@ export function Projects({ t, isDark }: ProjectsProps) {
       <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">{visible.map(renderCard)}</div>
 
       {remaining > 0 && (
-        <div className="flex justify-center mt-10">
-          <button
-            type="button"
-            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-            className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-colors ${
-              isDark
-                ? 'bg-neutral-900/70 border-white/10 hover:border-primary-400/60'
-                : 'bg-white border-neutral-300 hover:border-primary-500'
-            }`}
-          >
-            {t.projectsUi.showMore} ({remaining} {t.projectsUi.remaining})
-          </button>
-        </div>
+        <ShowMoreButton
+          isDark={isDark}
+          onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+          label={`${t.projectsUi.showMore} (${remaining} ${t.projectsUi.remaining})`}
+        />
       )}
     </Section>
   );

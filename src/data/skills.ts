@@ -1,6 +1,20 @@
 export type Skill = { name: string; url: string };
 
-export const SKILL_CATEGORIES: Record<'frontend' | 'backend' | 'database' | 'tools', Skill[]> = {
+export const SKILL_CATEGORIES: Record<'ai' | 'frontend' | 'backend' | 'database' | 'tools', Skill[]> = {
+  ai: [
+    { name: 'Agentes de IA', url: 'https://www.anthropic.com/engineering/building-effective-agents' },
+    { name: 'Harnesses de agentes', url: 'https://docs.claude.com/en/api/agent-sdk/overview' },
+    { name: 'Claude Code', url: 'https://docs.claude.com/en/docs/claude-code/overview' },
+    { name: 'Skills y subagentes', url: 'https://docs.claude.com/en/docs/claude-code/skills' },
+    { name: 'MCP', url: 'https://modelcontextprotocol.io/' },
+    { name: 'A2A', url: 'https://a2a-protocol.org/' },
+    { name: 'LangGraph', url: 'https://langchain-ai.github.io/langgraph/' },
+    { name: 'Langfuse', url: 'https://langfuse.com/docs' },
+    { name: 'Ollama / LLMs locales', url: 'https://ollama.com/' },
+    { name: 'Prompt engineering', url: 'https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview' },
+    { name: 'Evaluación de LLMs', url: 'https://deepeval.com/docs/getting-started' },
+    { name: 'Gemini API', url: 'https://ai.google.dev/gemini-api/docs' },
+  ],
   frontend: [
     { name: 'HTML/CSS', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML' },
     { name: 'JavaScript/TypeScript', url: 'https://www.typescriptlang.org/docs/' },

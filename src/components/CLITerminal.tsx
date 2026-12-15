@@ -1,3 +1,4 @@
+import { withYears } from '../data/career';
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { translations } from '../translations';
@@ -85,9 +86,11 @@ export function CLITerminal({
   setIsDark,
   t,
 }: CLITerminalProps) {
-  // Seeded once at mount with the banner — closing/reopening the terminal keeps
-  // whatever ran during the session; only the "clear"/"limpiar" command wipes it.
-  const [lines, setLines] = useState<CliLine[]>(() => bannerLines(t, lang));
+  // Session output only — closing/reopening the terminal keeps whatever ran;
+  // only the "clear"/"limpiar" command wipes it. The banner is derived from the
+  // current language on every render, so it follows the site's language.
+  const [sessionLines, setLines] = useState<CliLine[]>([]);
+  const lines = [...bannerLines(t, lang), ...sessionLines];
   const [input, setInput] = useState('');
   const [history, setHistory] = useState<string[]>(loadCliHistory);
   const [historyIndex, setHistoryIndex] = useState<number | null>(null);
@@ -102,7 +105,7 @@ export function CLITerminal({
 
   useEffect(() => {
     scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight });
-  }, [lines]);
+  }, [sessionLines]);
 
   // Lock background scroll while the terminal is open.
   useEffect(() => {
@@ -146,7 +149,7 @@ export function CLITerminal({
         push(...helpLines(t, lang));
         return;
       case 'about':
-        push({ type: 'out', text: t.aboutText });
+        push({ type: 'out', text: withYears(t.aboutText) });
         return;
       case 'exp':
         push(...experienceLines(t));
@@ -238,7 +241,7 @@ export function CLITerminal({
         push({ type: 'ok', text: `${DISPLAY[lang].theme} → ${isDark ? 'light' : 'dark'}` });
         return;
       case 'clear':
-        setLines(bannerLines(t, lang));
+        setLines([]);
         return;
       case 'exit':
         onClose();

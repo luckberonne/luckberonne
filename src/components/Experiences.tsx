@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Briefcase, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink } from 'lucide-react';
 import { Section } from './Section';
+import { ShowMoreButton } from './ShowMoreButton';
 
 type Experience = {
   title: string;
@@ -51,7 +52,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({
       period: t.experiencesData?.[0]?.period!,
       description: t.experiencesData?.[0]?.description!,
       responsibilities: t.experiencesData?.[0]?.responsibilities!,
-      technologies: ['.NET', 'SQL Server', 'REST APIs', 'React', 'Jenkins', 'NestJS'],
+      technologies: ['.NET', 'Agentes de IA', 'SQL Server', 'REST APIs', 'React', 'Jenkins', 'NestJS'],
     },
     {
       title: 'SSr Fullstack Developer',
@@ -87,7 +88,6 @@ export const Experiences: React.FC<ExperiencesProps> = ({
   return (
     <Section
       id="experience"
-      icon={Briefcase}
       title={t.experience}
       subtitle={t.sectionsUi?.experience}
       isDark={isDark}
@@ -111,8 +111,8 @@ export const Experiences: React.FC<ExperiencesProps> = ({
               className={`${
                 isDark
                   ? 'bg-surface-dark border border-white/10'
-                  : 'bg-surface-light border border-neutral-200 shadow-lg'
-              } p-6 rounded-2xl transition-all cursor-pointer hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400`}
+                  : 'bg-surface-light border border-neutral-200 '
+              } p-6 rounded-lg transition-all cursor-pointer hover:border-primary-400/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400`}
               onClick={() => setSelectedExperience(exp)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -146,7 +146,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({
                 {exp.technologies.slice(0, 4).map((tech, techIndex) => (
                   <span
                     key={techIndex}
-                    className={`px-2.5 py-0.5 text-xs rounded-full ${
+                    className={`px-2 py-0.5 text-xs font-mono rounded ${
                       isDark ? 'bg-neutral-800 text-neutral-200' : 'bg-neutral-100 text-neutral-700'
                     }`}
                   >
@@ -155,7 +155,7 @@ export const Experiences: React.FC<ExperiencesProps> = ({
                 ))}
                 {exp.technologies.length > 4 && (
                   <span
-                    className={`px-2.5 py-0.5 text-xs rounded-full ${
+                    className={`px-2 py-0.5 text-xs font-mono rounded ${
                       isDark ? 'bg-neutral-800 text-neutral-400' : 'bg-neutral-100 text-neutral-500'
                     }`}
                   >
@@ -168,24 +168,12 @@ export const Experiences: React.FC<ExperiencesProps> = ({
         ))}
       </ol>
       {experiences.length > 4 && (
-        <div className="flex justify-center mt-8">
-          <button
-            onClick={() => setShowAll(!showAll)}
-            className={`flex items-center gap-2 px-6 py-3 rounded-lg ${
-              isDark ? 'bg-primary-500 hover:bg-primary-600' : 'bg-primary-600 hover:bg-primary-700'
-            } text-white font-semibold transition-colors`}
-          >
-            {showAll ? (
-              <>
-                {t.showLess || 'Show Less'} <ChevronUp size={20} />
-              </>
-            ) : (
-              <>
-                {t.showMore || 'Show More'} <ChevronDown size={20} />
-              </>
-            )}
-          </button>
-        </div>
+        <ShowMoreButton
+          isDark={isDark}
+          expanded={showAll}
+          onClick={() => setShowAll(!showAll)}
+          label={showAll ? t.showLess || 'Show Less' : t.showMore || 'Show More'}
+        />
       )}
     </Section>
   );

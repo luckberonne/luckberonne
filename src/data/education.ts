@@ -26,7 +26,7 @@ export function getEducations(t: EducationSource): Education[] {
       title: t.educationsData?.[1]?.title || 'Analista en Sistemas',
       institution: 'ORT Argentina',
       institutionUrl: 'https://landing.ort.edu.ar/sistemas',
-      period: t.educationsData?.[1]?.period || '2025 - Actualidad',
+      period: t.educationsData?.[1]?.period || '2024 - 2026 · Recibido',
       description:
         t.educationsData?.[1]?.description ||
         'Formación técnica en programación y desarrollo de aplicaciones.',

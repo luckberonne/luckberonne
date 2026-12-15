@@ -1,4 +1,4 @@
-import React, { useEffect, lazy, Suspense } from 'react';
+import React, { useEffect } from 'react';
 import {
   Mail,
   ChevronDown,
@@ -6,12 +6,9 @@ import {
 } from 'lucide-react';
 import { LinkedInIcon } from './LinkedInIcon';
 import { GithubIcon } from './GithubIcon';
-
-// three.js is ~800 KB of the bundle and this is a decorative backdrop — split it
-// out so it never blocks first paint or interactivity.
-const MedusaeBackdrop = lazy(() =>
-  import('./MedusaeBackdrop').then((m) => ({ default: m.MedusaeBackdrop })),
-);
+import { StatusBadge } from './StatusBadge';
+import { CodeBackdrop } from './CodeBackdrop';
+import { scrollToSection } from '../lib/sections';
 
 interface HeroProps {
   isDark: boolean;
@@ -21,20 +18,19 @@ interface HeroProps {
     role: string;
     linkCV: string;
   };
+  lang: 'es' | 'en';
 }
 
-const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t }) => {
+const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang }) => {
   useEffect(() => {
     setIsVisible(true);
   }, [setIsVisible]);
 
   return (
     <section className="min-h-screen flex flex-col items-center justify-center relative px-4 pt-16 overflow-hidden">
-      <Suspense fallback={null}>
-        <MedusaeBackdrop isDark={isDark} className="absolute inset-0 z-0" />
-      </Suspense>
+      <CodeBackdrop isDark={isDark} className="absolute inset-0 z-0 w-full h-full" />
       <div
-        className={`absolute inset-0 z-0 ${
+        className={`absolute inset-0 z-0 pointer-events-none ${
           isDark
             ? 'bg-gradient-to-b from-neutral-950/60 via-neutral-950/20 to-neutral-950/10'
             : 'bg-gradient-to-b from-white/70 via-white/40 to-white/20'
@@ -116,8 +112,19 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t }) => {
             </a>
           </div>
         </div>
+        <div className="flex justify-center">
+          <StatusBadge isDark={isDark} lang={lang} />
+        </div>
       </div>
-      <a href="#experience" className="absolute bottom-10 animate-bounce z-10">
+      <a
+        href="#about"
+        aria-label="Scroll"
+        onClick={(e) => {
+          e.preventDefault();
+          scrollToSection('about');
+        }}
+        className="absolute bottom-10 animate-bounce z-10"
+      >
         <ChevronDown
           size={32}
           className={isDark ? 'text-neutral-400' : 'text-neutral-500'}
