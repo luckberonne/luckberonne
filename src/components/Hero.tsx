@@ -27,7 +27,7 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
   }, [setIsVisible]);
 
   return (
-    <section className="min-h-screen flex flex-col items-center justify-center relative px-4 pt-16 overflow-hidden">
+    <section className="min-h-[100svh] flex flex-col items-center justify-center relative px-4 pt-16 overflow-hidden">
       <CodeBackdrop isDark={isDark} className="absolute inset-0 z-0 w-full h-full" />
       <div
         className={`absolute inset-0 z-0 pointer-events-none ${
