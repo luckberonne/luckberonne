@@ -226,14 +226,6 @@ export const translations = {
         title: 'NotiPrice_Worker',
         description: 'Worker that monitors prices and automatically processes change notifications and alerts.',
       },
-      {
-        title: 'MiDineroXD',
-        description: 'Tool that extracts the net value of your salary from a file and automatically converts it to US dollars.',
-      },
-      {
-        title: 'Piel Morena',
-        description: 'Website for a Christian bookstore and custom stationery shop.',
-      },
     ],
     experiencesData: [
       {
@@ -525,14 +517,6 @@ export const translations = {
       {
         title: 'NotiPrice_Worker',
         description: 'Worker que monitorea precios y procesa notificaciones y alertas de cambios de forma automática.',
-      },
-      {
-        title: 'MiDineroXD',
-        description: 'Herramienta que extrae el valor neto de tu sueldo desde un archivo y lo convierte automáticamente a dólares.',
-      },
-      {
-        title: 'Piel Morena',
-        description: 'Sitio de una librería cristiana y papelería personalizada.',
       },
     ],
     experiencesData: [

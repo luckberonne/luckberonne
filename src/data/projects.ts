@@ -390,24 +390,5 @@ export function getProjects(t: Translation): Project[] {
       githubUrl: 'https://github.com/luckberonne/NotiPrice_Worker',
       technologies: ['C#', '.NET', 'Worker'],
     },
-    {
-      title: 'MiDineroXD',
-      description:
-        t.projectsData[35]?.description ||
-        'Herramienta que extrae el valor neto de tu sueldo desde un archivo y lo convierte automáticamente a dólares.',
-      image: defaultImageUrl,
-      githubUrl: 'https://github.com/luckberonne/MiDineroXD',
-      technologies: ['C#', '.NET', 'USD'],
-    },
-    {
-      title: 'Piel Morena',
-      description:
-        t.projectsData[36]?.description ||
-        'Sitio de una librería cristiana y papelería personalizada.',
-      image: defaultImageUrl,
-      demoUrl: 'https://piel-morena.vercel.app',
-      githubUrl: 'https://github.com/luckberonne/PielMorena',
-      technologies: ['TypeScript', 'Vercel'],
-    },
   ];
 }
