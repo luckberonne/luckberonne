@@ -70,6 +70,17 @@ Mis repos están enfocados en:
 
 ---
 
+## Proyectos destacados
+
+- **[Kytame](https://github.com/luckberonne/Kytame)**: marcador de combates de Taekwondo en tiempo real (puntos, penalizaciones, rondas y temporizador) con SignalR.
+- **[TaeGuk](https://github.com/luckberonne/TaeGuk)**: sitio web oficial de una escuela de taekwondo, con filosofía, horarios, instructores e inscripciones.
+- **[Makeos](https://github.com/luckberonne/Makeos)**: servicio web en ASP.NET Core que extrae texto de PDFs con sus posiciones y lo devuelve en JSON.
+- **[NotiPrice_Worker](https://github.com/luckberonne/NotiPrice_Worker)**: procesamiento de notificaciones de cambios de precios.
+- **[GentoPass](https://github.com/luckberonne/GentoPass)**: aplicación web para generar y gestionar contraseñas seguras y personalizadas.
+- **[HistoricMD](https://github.com/luckberonne/HistoricMD)**: extensión de VS Code para recorrer el historial de commits de un archivo Markdown.
+
+---
+
 ## Patrones & Prácticas
 
 ![Microservices](https://img.shields.io/badge/Microservices-1C3C3C?style=flat-square)

@@ -70,6 +70,17 @@ My repositories are focused on:
 
 ---
 
+## Featured Projects
+
+- **[Kytame](https://github.com/luckberonne/Kytame)**: real-time Taekwondo scoreboard (points, penalties, rounds and timer) built with SignalR.
+- **[TaeGuk](https://github.com/luckberonne/TaeGuk)**: official website of a Taekwondo school, with its philosophy, schedules, instructors and sign-up.
+- **[Makeos](https://github.com/luckberonne/Makeos)**: ASP.NET Core web service that extracts text from PDFs with word positions and returns it as JSON.
+- **[NotiPrice_Worker](https://github.com/luckberonne/NotiPrice_Worker)**: processing of price-change notifications.
+- **[GentoPass](https://github.com/luckberonne/GentoPass)**: web app to generate and manage secure, customizable passwords.
+- **[HistoricMD](https://github.com/luckberonne/HistoricMD)**: VS Code extension to browse the commit history of a Markdown file.
+
+---
+
 ## Patterns & Practices
 
 ![Microservices](https://img.shields.io/badge/Microservices-1C3C3C?style=flat-square)
