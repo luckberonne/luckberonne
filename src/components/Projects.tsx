@@ -1,30 +1,138 @@
 import { useState } from 'react';
-import { Code2, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Code2, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
 import { LazyImage } from './LazyImage';
-import { getProjects } from '../data/projects';
-import { scrollToSection } from '../lib/sections';
+import { getProjects, type Project, type ProjectCategory } from '../data/projects';
 
 interface ProjectsProps {
   t: any;
   isDark: boolean;
 }
 
+type Filter = 'all' | ProjectCategory;
+
+const FILTERS: Filter[] = ['all', 'web', 'ai', 'dotnet', 'linux', 'other'];
+const PAGE_SIZE = 9;
+const MAX_TECH = 4;
+
 export function Projects({ t, isDark }: ProjectsProps) {
-  const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 6;
+  const [filter, setFilter] = useState<Filter>('all');
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
-  const projects = getProjects(t);
+  const all = getProjects(t);
+  const filtered = all.filter((p) => filter === 'all' || p.category === filter);
+  // Featured projects first, keeping the original order inside each group.
+  const sorted = [...filtered.filter((p) => p.featured), ...filtered.filter((p) => !p.featured)];
+  const visible = sorted.slice(0, visibleCount);
+  const remaining = sorted.length - visible.length;
 
-  const totalPages = Math.ceil(projects.length / projectsPerPage);
+  const countFor = (f: Filter) =>
+    f === 'all' ? all.length : all.filter((p) => p.category === f).length;
 
-  const indexOfLastProject = currentPage * projectsPerPage;
-  const indexOfFirstProject = indexOfLastProject - projectsPerPage;
-  const currentProjects = projects.slice(indexOfFirstProject, indexOfLastProject);
+  const selectFilter = (f: Filter) => {
+    setFilter(f);
+    setVisibleCount(PAGE_SIZE);
+  };
 
-  const goToPage = (pageNumber: number) => {
-    setCurrentPage(pageNumber);
-    scrollToSection('projects');
+  const renderCard = (project: Project) => {
+    const techs = project.technologies.slice(0, MAX_TECH);
+    const extra = project.technologies.length - techs.length;
+    return (
+      <article
+        key={project.title}
+        className={`project-card relative ${
+          project.featured ? 'lg:col-span-3' : 'lg:col-span-2'
+        } sm:col-span-1 ${
+          isDark
+            ? 'bg-surface-dark border border-white/10 hover:border-primary-400/50'
+            : 'bg-surface-light border border-neutral-200 hover:border-primary-500/50'
+        } rounded-2xl shadow-lg overflow-hidden group flex flex-col h-full transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl`}
+      >
+        <div className="relative aspect-video overflow-hidden">
+          <LazyImage
+            src={project.image}
+            webpSrc={project.imageWebp}
+            alt={project.title}
+            className="block w-full h-full"
+            imgClassName="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-[1.04]"
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+          />
+          <span
+            className={`absolute top-3 left-3 text-xs px-2.5 py-1 rounded-full border backdrop-blur ${
+              isDark
+                ? 'bg-neutral-950/75 text-neutral-100 border-white/10'
+                : 'bg-white/85 text-neutral-800 border-neutral-200'
+            }`}
+          >
+            {project.featured ? `${t.projectsUi.featured} · ` : ''}
+            {t.projectsUi[project.category]}
+          </span>
+          {project.unmaintained && (
+            <span className="absolute top-3 right-3 text-[10px] font-bold uppercase tracking-wide px-2 py-1 rounded-full bg-red-600 text-white">
+              {t.unmaintained}
+            </span>
+          )}
+        </div>
+
+        <div className="p-4 sm:p-5 flex-1 flex flex-col gap-3">
+          <h3 className="text-lg sm:text-xl font-display font-semibold">{project.title}</h3>
+          <p
+            className={`text-sm line-clamp-3 ${
+              isDark ? 'text-neutral-300' : 'text-neutral-600'
+            }`}
+          >
+            {project.description}
+          </p>
+          <div className="flex flex-wrap gap-1.5">
+            {techs.map((tech) => (
+              <span
+                key={tech}
+                className={`px-2.5 py-0.5 rounded-full text-xs ${
+                  isDark ? 'bg-neutral-800 text-neutral-300' : 'bg-neutral-100 text-neutral-700'
+                }`}
+              >
+                {tech}
+              </span>
+            ))}
+            {extra > 0 && (
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-xs ${
+                  isDark ? 'bg-neutral-800 text-neutral-400' : 'bg-neutral-100 text-neutral-500'
+                }`}
+              >
+                +{extra}
+              </span>
+            )}
+          </div>
+          <div className="mt-auto pt-2 flex flex-wrap gap-4 text-sm font-semibold">
+            {project.demoUrl && (
+              <a
+                href={project.demoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 ${
+                  isDark ? 'text-primary-300 hover:text-primary-200' : 'text-primary-700 hover:text-primary-600'
+                }`}
+              >
+                {t.viewProject} <ExternalLink size={15} />
+              </a>
+            )}
+            {project.githubUrl && (
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`inline-flex items-center gap-1.5 ${
+                  isDark ? 'text-neutral-200 hover:text-white' : 'text-neutral-700 hover:text-neutral-900'
+                }`}
+              >
+                {t.viewCode} <GithubIcon size={15} />
+              </a>
+            )}
+          </div>
+        </div>
+      </article>
+    );
   };
 
   return (
@@ -33,154 +141,56 @@ export function Projects({ t, isDark }: ProjectsProps) {
       className={`py-24 px-4 ${isDark ? 'bg-surface-dark-alt' : 'bg-surface-light-alt'}`}
     >
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center space-x-4 mb-12">
-          <Code2 className="text-primary-300" size={32} />
-          <h2 className="text-4xl font-bold">{t.projects}</h2>
-        </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
-          {currentProjects.map((project, index) => (
-            <div
-              key={index}
-              className={`project-card relative ${
-                isDark
-                  ? 'bg-surface-dark border border-white/5'
-                  : 'bg-surface-light border border-neutral-200'
-              } rounded-2xl shadow-lg overflow-hidden group flex flex-col h-full transition-all duration-300 hover:shadow-2xl`}
-            >
-              <div className="relative h-40 sm:h-48 overflow-hidden">
-                <LazyImage
-                  src={project.image}
-                  webpSrc={project.imageWebp}
-                  alt={project.title}
-                  className="block w-full h-full"
-                  imgClassName="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-[1.04]"
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                />
-                {project.unmaintained && (
-                  <div className="absolute top-6 -right-9 w-40 rotate-45 bg-red-600 text-white text-[9px] sm:text-[10px] font-bold uppercase tracking-wide text-center py-1 shadow-md z-10 select-none">
-                    {t.unmaintained}
-                  </div>
-                )}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent pointer-events-none">
-                  <div className="absolute bottom-0 p-3 sm:p-4">
-                    <h3 className="text-lg sm:text-xl font-bold text-white mb-2">
-                      {project.title}
-                    </h3>
-                  </div>
-                </div>
-              </div>
-
-              <div className="p-3 sm:p-4 flex-1 flex flex-col">
-                <p
-                  className={`${
-                    isDark ? 'text-neutral-300' : 'text-neutral-600'
-                  } mb-3 sm:mb-4 text-sm`}
-                >
-                  {project.description}
-                </p>
-
-                <div className="flex-1">
-                  <div className="flex flex-wrap gap-1.5 sm:gap-2">
-                    {project.technologies.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className={`px-2 py-1 rounded-full text-xs ${
-                          isDark
-                            ? 'bg-neutral-700 text-neutral-300'
-                            : 'bg-neutral-100 text-neutral-700'
-                        } transition-all duration-300 hover:transform hover:scale-[1.02]`}
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div
-                  className={`flex flex-col sm:flex-row gap-2 sm:space-x-3 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t ${
-                    isDark ? 'border-white/10' : 'border-neutral-200/80'
-                  }`}
-                >
-                  {project.demoUrl && (
-                    <a
-                      href={project.demoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`flex-1 inline-flex items-center justify-center px-4 py-2 rounded-lg ${
-                        isDark
-                          ? 'bg-primary-500 hover:bg-primary-600'
-                          : 'bg-primary-600 hover:bg-primary-700'
-                      } text-white transition-all duration-300 hover:transform hover:scale-[1.02] z-10`}
-                    >
-                      {t.viewProject}{' '}
-                      <ExternalLink size={16} className="ml-2" />
-                    </a>
-                  )}
-                  {project.githubUrl && (
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className={`flex-1 inline-flex items-center justify-center px-4 py-2 rounded-lg ${
-                        isDark
-                          ? 'bg-neutral-800/70 hover:bg-neutral-700/80'
-                          : 'bg-neutral-200 hover:bg-neutral-300'
-                      } transition-all duration-300 hover:transform hover:scale-[1.02] z-10`}
-                    >
-                      {t.viewCode} <GithubIcon size={16} className="ml-2" />
-                    </a>
-                  )}
-                </div>
-              </div>
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+          <div>
+            <div className="flex items-center space-x-4 mb-2">
+              <Code2 className="text-primary-300" size={32} />
+              <h2 className="text-4xl font-bold">{t.projects}</h2>
             </div>
-          ))}
-        </div>
-
-        {/* Paginación */}
-        {totalPages > 1 && (
-          <div className="flex justify-center items-center gap-4 mt-12">
-            <button
-              onClick={() => goToPage(currentPage - 1)}
-              disabled={currentPage === 1}
-              className={`p-2 rounded-lg transition-all duration-300 ${
-                isDark
-                  ? 'bg-neutral-800/70 hover:bg-neutral-700/80 disabled:bg-neutral-900/70'
-                  : 'bg-neutral-200 hover:bg-neutral-300 disabled:bg-neutral-100'
-              } disabled:cursor-not-allowed`}
-            >
-              <ChevronLeft size={24} />
-            </button>
-            
-            <div className="flex gap-2">
-              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+            <p className={isDark ? 'text-neutral-300' : 'text-neutral-600'}>
+              {t.projectsUi.subtitle}
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2" role="group" aria-label={t.projects}>
+            {FILTERS.map((f) => {
+              const active = filter === f;
+              return (
                 <button
-                  key={page}
-                  onClick={() => goToPage(page)}
-                  className={`w-10 h-10 rounded-lg transition-all duration-300 ${
-                    currentPage === page
-                      ? isDark
-                        ? 'bg-primary-500 text-white'
-                        : 'bg-primary-600 text-white'
+                  key={f}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => selectFilter(f)}
+                  className={`px-3.5 py-2 rounded-full text-sm border transition-colors ${
+                    active
+                      ? 'bg-primary-400 text-neutral-950 border-transparent font-semibold'
                       : isDark
-                      ? 'bg-neutral-800/70 hover:bg-neutral-700/80'
-                      : 'bg-neutral-200 hover:bg-neutral-300'
+                      ? 'border-white/10 text-neutral-300 hover:border-primary-400/60'
+                      : 'border-neutral-300 text-neutral-700 hover:border-primary-500'
                   }`}
                 >
-                  {page}
+                  {t.projectsUi[f]} <span className="opacity-70">{countFor(f)}</span>
                 </button>
-              ))}
-            </div>
+              );
+            })}
+          </div>
+        </div>
 
+        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">
+          {visible.map(renderCard)}
+        </div>
+
+        {remaining > 0 && (
+          <div className="flex justify-center mt-10">
             <button
-              onClick={() => goToPage(currentPage + 1)}
-              disabled={currentPage === totalPages}
-              className={`p-2 rounded-lg transition-all duration-300 ${
+              type="button"
+              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+              className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-colors ${
                 isDark
-                  ? 'bg-neutral-800/70 hover:bg-neutral-700/80 disabled:bg-neutral-900/70'
-                  : 'bg-neutral-200 hover:bg-neutral-300 disabled:bg-neutral-100'
-              } disabled:cursor-not-allowed`}
+                  ? 'bg-neutral-900/70 border-white/10 hover:border-primary-400/60'
+                  : 'bg-white border-neutral-300 hover:border-primary-500'
+              }`}
             >
-              <ChevronRight size={24} />
+              {t.projectsUi.showMore} ({remaining} {t.projectsUi.remaining})
             </button>
           </div>
         )}
