@@ -63,6 +63,7 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
               href="https://github.com/luckberonne"
               target="_blank"
               rel="noopener noreferrer"
+              aria-label="GitHub"
               className={`social-icon ${isDark
                   ? 'text-neutral-300 hover:text-primary-300'
                   : 'text-neutral-600 hover:text-primary-500'
@@ -87,9 +88,10 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
           </div>
           <div className="social-icon-wrapper">
             <a
-              href= {t.linkCV}
+              href={t.linkCV}
               target="_blank"
               rel="noopener noreferrer"
+              aria-label={lang === 'en' ? 'Download CV' : 'Descargar CV'}
               className={`social-icon ${isDark
                   ? 'text-neutral-300 hover:text-primary-300'
                   : 'text-neutral-600 hover:text-primary-500'
@@ -100,9 +102,8 @@ const Hero: React.FC<HeroProps> = ({ isDark, isVisible, setIsVisible, t, lang })
           </div>
           <div className="social-icon-wrapper">
             <a
-              href="mailto: lucasberonne@gmail.com"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:lucasberonne@gmail.com"
+              aria-label="Email"
               className={`social-icon ${isDark
                   ? 'text-neutral-300 hover:text-primary-300'
                   : 'text-neutral-600 hover:text-primary-500'

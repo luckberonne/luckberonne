@@ -87,6 +87,7 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
         <div className="flex items-center space-x-2 sm:space-x-4">
           <button
             onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
+            aria-label={lang === 'en' ? 'EN · switch language to Spanish' : 'ES · cambiar idioma a inglés'}
             className={`p-1.5 rounded-lg flex items-center ${
               isDark
                 ? 'bg-white/5 hover:bg-white/10 ring-1 ring-white/10'
@@ -98,6 +99,11 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: 
           </button>
           <button
             onClick={() => setIsDark(!isDark)}
+            aria-label={
+              lang === 'en'
+                ? isDark ? 'Switch to light theme' : 'Switch to dark theme'
+                : isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'
+            }
             className={`p-1.5 rounded-lg ${
               isDark
                 ? 'bg-white/5 hover:bg-white/10 ring-1 ring-white/10'

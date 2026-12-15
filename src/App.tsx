@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { applyPageMeta } from './lib/pageMeta';
 import { translations } from './translations';
 import { Header } from './components/Header';
 import { Experiences } from './components/Experiences';
@@ -61,6 +62,7 @@ function App() {
   useEffect(() => {
     writeStored('lang', lang);
     document.documentElement.lang = lang;
+    applyPageMeta(lang);
   }, [lang]);
 
   useEffect(() => {
