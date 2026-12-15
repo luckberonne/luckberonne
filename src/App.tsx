@@ -4,8 +4,7 @@ import { Header } from './components/Header';
 import { Experiences } from './components/Experiences';
 import { Projects } from './components/Projects';
 import { Skills } from './components/Skills';
-import { Courses } from './components/Courses';
-import { Educations } from './components/Educations';
+import { Training } from './components/Training';
 import { About } from './components/About';
 import Hero from './components/Hero';
 import { ExperienceModal } from './components/ExperienceModal';
@@ -132,6 +131,7 @@ function App() {
         lang={lang}
         setLang={setLang}
         onOpenTerminal={() => setCliOpen(true)}
+        t={t}
       />
       <section id="hero">
         <Hero
@@ -149,13 +149,13 @@ function App() {
           experiencesData: t.experiencesData,
           showMore: t.showMore,
           showLess: t.showLess,
+          sectionsUi: t.sectionsUi,
         }}
         setSelectedExperience={setSelectedExperience}
       />
       <Projects t={t} isDark={isDark} />
       <Skills t={t} isDark={isDark} />
-      <Courses t={t} isDark={isDark} />
-      <Educations t={t} isDark={isDark} />
+      <Training t={t} isDark={isDark} />
       <About t={t} isDark={isDark} />
 
       {/* Footer */}

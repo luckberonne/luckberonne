@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Code2, ExternalLink } from 'lucide-react';
 import { GithubIcon } from './GithubIcon';
+import { Section } from './Section';
 import { LazyImage } from './LazyImage';
 import { getProjects, type Project, type ProjectCategory } from '../data/projects';
 
@@ -136,65 +137,56 @@ export function Projects({ t, isDark }: ProjectsProps) {
   };
 
   return (
-    <section
+    <Section
       id="projects"
-      className={`py-24 px-4 ${isDark ? 'bg-surface-dark-alt' : 'bg-surface-light-alt'}`}
+      icon={Code2}
+      title={t.projects}
+      subtitle={t.projectsUi.subtitle}
+      isDark={isDark}
+      alt
+      layout="wide"
+      aside={
+        <div className="flex flex-wrap gap-2" role="group" aria-label={t.projects}>
+          {FILTERS.map((f) => {
+            const active = filter === f;
+            return (
+              <button
+                key={f}
+                type="button"
+                aria-pressed={active}
+                onClick={() => selectFilter(f)}
+                className={`px-3.5 py-2 rounded-full text-sm border transition-colors ${
+                  active
+                    ? 'bg-primary-400 text-neutral-950 border-transparent font-semibold'
+                    : isDark
+                    ? 'border-white/10 text-neutral-300 hover:border-primary-400/60'
+                    : 'border-neutral-300 text-neutral-700 hover:border-primary-500'
+                }`}
+              >
+                {t.projectsUi[f]} <span className="opacity-70">{countFor(f)}</span>
+              </button>
+            );
+          })}
+        </div>
+      }
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
-          <div>
-            <div className="flex items-center space-x-4 mb-2">
-              <Code2 className="text-primary-300" size={32} />
-              <h2 className="text-4xl font-bold">{t.projects}</h2>
-            </div>
-            <p className={isDark ? 'text-neutral-300' : 'text-neutral-600'}>
-              {t.projectsUi.subtitle}
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2" role="group" aria-label={t.projects}>
-            {FILTERS.map((f) => {
-              const active = filter === f;
-              return (
-                <button
-                  key={f}
-                  type="button"
-                  aria-pressed={active}
-                  onClick={() => selectFilter(f)}
-                  className={`px-3.5 py-2 rounded-full text-sm border transition-colors ${
-                    active
-                      ? 'bg-primary-400 text-neutral-950 border-transparent font-semibold'
-                      : isDark
-                      ? 'border-white/10 text-neutral-300 hover:border-primary-400/60'
-                      : 'border-neutral-300 text-neutral-700 hover:border-primary-500'
-                  }`}
-                >
-                  {t.projectsUi[f]} <span className="opacity-70">{countFor(f)}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+      <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">{visible.map(renderCard)}</div>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-6 gap-4 sm:gap-6">
-          {visible.map(renderCard)}
+      {remaining > 0 && (
+        <div className="flex justify-center mt-10">
+          <button
+            type="button"
+            onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
+            className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-colors ${
+              isDark
+                ? 'bg-neutral-900/70 border-white/10 hover:border-primary-400/60'
+                : 'bg-white border-neutral-300 hover:border-primary-500'
+            }`}
+          >
+            {t.projectsUi.showMore} ({remaining} {t.projectsUi.remaining})
+          </button>
         </div>
-
-        {remaining > 0 && (
-          <div className="flex justify-center mt-10">
-            <button
-              type="button"
-              onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-              className={`px-6 py-3 rounded-xl font-semibold text-sm border transition-colors ${
-                isDark
-                  ? 'bg-neutral-900/70 border-white/10 hover:border-primary-400/60'
-                  : 'bg-white border-neutral-300 hover:border-primary-500'
-              }`}
-            >
-              {t.projectsUi.showMore} ({remaining} {t.projectsUi.remaining})
-            </button>
-          </div>
-        )}
-      </div>
-    </section>
+      )}
+    </Section>
   );
 }

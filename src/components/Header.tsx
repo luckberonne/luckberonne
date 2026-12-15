@@ -1,5 +1,9 @@
 import { useState, useEffect } from 'react';
 import { Sun, Moon, Languages, Terminal } from 'lucide-react';
+import { scrollToSection } from '../lib/sections';
+import { useActiveSection } from '../lib/useActiveSection';
+
+const NAV_IDS = ['experience', 'projects', 'skills', 'education', 'about'] as const;
 
 interface HeaderProps {
   isDark: boolean;
@@ -7,14 +11,27 @@ interface HeaderProps {
   lang: 'en' | 'es';
   setLang: (value: 'en' | 'es') => void;
   onOpenTerminal: () => void;
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  t: any;
 }
 
-export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal }: HeaderProps) {
+export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal, t }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const active = useActiveSection([...NAV_IDS]);
+  const navLabels: Record<(typeof NAV_IDS)[number], string> = {
+    experience: t.nav.experience,
+    projects: t.nav.projects,
+    skills: t.nav.skills,
+    education: t.nav.training,
+    about: t.nav.about,
+  };
 
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 10);
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(max > 0 ? Math.min(1, window.scrollY / max) : 0);
     };
 
     window.addEventListener('scroll', handleScroll);
@@ -46,6 +63,27 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal }: Hea
         >
           Lucas Ariel Beronne
         </h2>
+        <nav className="hidden md:flex items-center gap-1" aria-label="Sections">
+          {NAV_IDS.map((id) => (
+            <button
+              key={id}
+              type="button"
+              onClick={() => scrollToSection(id)}
+              aria-current={active === id ? 'true' : undefined}
+              className={`px-3.5 py-1.5 rounded-lg text-sm font-medium transition-colors ${
+                active === id
+                  ? isDark
+                    ? 'bg-primary-400/15 text-primary-300'
+                    : 'bg-primary-600/10 text-primary-700'
+                  : isDark
+                  ? 'text-neutral-300 hover:text-white hover:bg-white/5'
+                  : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-900/5'
+              }`}
+            >
+              {navLabels[id]}
+            </button>
+          ))}
+        </nav>
         <div className="flex items-center space-x-2 sm:space-x-4">
           <button
             onClick={() => setLang(lang === 'en' ? 'es' : 'en')}
@@ -82,6 +120,11 @@ export function Header({ isDark, setIsDark, lang, setLang, onOpenTerminal }: Hea
           </button>
         </div>
       </div>
+      <div
+        aria-hidden="true"
+        className="absolute left-0 bottom-0 h-0.5 bg-primary-400 origin-left transition-transform duration-150"
+        style={{ width: '100%', transform: `scaleX(${progress})` }}
+      />
     </header>
   );
 }

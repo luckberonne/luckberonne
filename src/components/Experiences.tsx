@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Briefcase, ExternalLink, ChevronDown, ChevronUp } from 'lucide-react';
+import { Section } from './Section';
 
 type Experience = {
   title: string;
@@ -30,6 +31,7 @@ type ExperiencesProps = {
     experiencesData?: TranslationExperienceData[];
     showMore?: string;
     showLess?: string;
+    sectionsUi?: { experience: string };
   };
   setSelectedExperience: (experience: Experience) => void;
 };
@@ -83,24 +85,34 @@ export const Experiences: React.FC<ExperiencesProps> = ({
   const displayedExperiences = showAll ? experiences : experiences.slice(0, 4);
 
   return (
-    <section id="experience" className="py-24 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center space-x-4 mb-12">
-          <Briefcase className="text-primary-300" size={32} />
-          <h2 className="text-4xl font-bold">{t.experience}</h2>
-        </div>
-        <div className="grid md:grid-cols-2 gap-8">
-          {displayedExperiences.map((exp, index) => (
+    <Section
+      id="experience"
+      icon={Briefcase}
+      title={t.experience}
+      subtitle={t.sectionsUi?.experience}
+      isDark={isDark}
+    >
+      <ol className={`relative border-l-2 ml-3 space-y-6 ${isDark ? 'border-white/10' : 'border-neutral-200'}`}>
+        {displayedExperiences.map((exp, index) => (
+          <li key={index} className="relative pl-8">
+            <span
+              className={`absolute -left-[9px] top-7 w-4 h-4 rounded-full ring-4 ${
+                index === 0
+                  ? 'bg-primary-400 ring-primary-400/20'
+                  : isDark
+                  ? 'bg-neutral-600 ring-neutral-900'
+                  : 'bg-neutral-400 ring-white'
+              }`}
+            />
             <div
-              key={index}
               role="button"
               tabIndex={0}
               aria-haspopup="dialog"
               className={`${
                 isDark
-                  ? 'bg-surface-dark border border-white/5'
+                  ? 'bg-surface-dark border border-white/10'
                   : 'bg-surface-light border border-neutral-200 shadow-lg'
-              } p-6 rounded-2xl transition-all cursor-pointer hover:-translate-y-1 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400`}
+              } p-6 rounded-2xl transition-all cursor-pointer hover:-translate-y-0.5 hover:shadow-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-400`}
               onClick={() => setSelectedExperience(exp)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') {
@@ -109,83 +121,73 @@ export const Experiences: React.FC<ExperiencesProps> = ({
                 }
               }}
             >
-              <h3 className="text-xl font-bold text-primary-300">{exp.title}</h3>
-              <div className="flex items-center gap-2 mb-2">
-                <a
-                  href={exp.companyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`${
-                    isDark ? 'text-neutral-300' : 'text-neutral-600'
-                  } hover:text-primary-300 transition-colors inline-flex items-center gap-1 animated-underline`}
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  {exp.company}
-                  <ExternalLink size={14} />
-                </a>
-                <span className={isDark ? 'text-neutral-300' : 'text-neutral-600'}>
-                  | {exp.period}
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-xl font-display font-semibold text-primary-300">{exp.title}</h3>
+                <span className={`text-sm ${isDark ? 'text-neutral-300' : 'text-neutral-600'}`}>
+                  {exp.period}
                 </span>
               </div>
-              <p
+              <a
+                href={exp.companyUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 className={`${
-                  isDark ? 'text-neutral-400' : 'text-neutral-500'
-                } mb-4`}
+                  isDark ? 'text-neutral-200' : 'text-neutral-700'
+                } hover:text-primary-300 transition-colors inline-flex items-center gap-1 animated-underline mb-3`}
+                onClick={(e) => e.stopPropagation()}
               >
+                {exp.company}
+                <ExternalLink size={14} />
+              </a>
+              <p className={`${isDark ? 'text-neutral-300' : 'text-neutral-600'} mb-4`}>
                 {exp.description}
               </p>
               <div className="flex flex-wrap gap-2">
-                {exp.technologies.slice(0, 3).map((tech, techIndex) => (
+                {exp.technologies.slice(0, 4).map((tech, techIndex) => (
                   <span
                     key={techIndex}
-                    className={`px-2 py-1 text-sm rounded-full ${
-                      isDark
-                        ? 'bg-neutral-800/60 text-neutral-200'
-                        : 'bg-neutral-100 text-neutral-700'
+                    className={`px-2.5 py-0.5 text-xs rounded-full ${
+                      isDark ? 'bg-neutral-800 text-neutral-200' : 'bg-neutral-100 text-neutral-700'
                     }`}
                   >
                     {tech}
                   </span>
                 ))}
-                {exp.technologies.length > 3 && (
+                {exp.technologies.length > 4 && (
                   <span
-                    className={`px-2 py-1 text-sm rounded-full ${
-                      isDark
-                        ? 'bg-neutral-800/60 text-neutral-200'
-                        : 'bg-neutral-100 text-neutral-700'
+                    className={`px-2.5 py-0.5 text-xs rounded-full ${
+                      isDark ? 'bg-neutral-800 text-neutral-400' : 'bg-neutral-100 text-neutral-500'
                     }`}
                   >
-                    +{exp.technologies.length - 3}
+                    +{exp.technologies.length - 4}
                   </span>
                 )}
               </div>
             </div>
-          ))}
+          </li>
+        ))}
+      </ol>
+      {experiences.length > 4 && (
+        <div className="flex justify-center mt-8">
+          <button
+            onClick={() => setShowAll(!showAll)}
+            className={`flex items-center gap-2 px-6 py-3 rounded-lg ${
+              isDark ? 'bg-primary-500 hover:bg-primary-600' : 'bg-primary-600 hover:bg-primary-700'
+            } text-white font-semibold transition-colors`}
+          >
+            {showAll ? (
+              <>
+                {t.showLess || 'Show Less'} <ChevronUp size={20} />
+              </>
+            ) : (
+              <>
+                {t.showMore || 'Show More'} <ChevronDown size={20} />
+              </>
+            )}
+          </button>
         </div>
-        {experiences.length > 4 && (
-          <div className="flex justify-center mt-8">
-            <button
-              onClick={() => setShowAll(!showAll)}
-              className={`flex items-center gap-2 px-6 py-3 rounded-lg ${
-                isDark
-                  ? 'bg-primary-500 hover:bg-primary-600'
-                  : 'bg-primary-600 hover:bg-primary-700'
-              } text-white font-semibold transition-all duration-300 hover:transform hover:scale-[1.02]`}
-            >
-              {showAll ? (
-                <>
-                  {t.showLess || 'Show Less'} <ChevronUp size={20} />
-                </>
-              ) : (
-                <>
-                  {t.showMore || 'Show More'} <ChevronDown size={20} />
-                </>
-              )}
-            </button>
-          </div>
-        )}
-      </div>
-    </section>
+      )}
+    </Section>
   );
 };
 
