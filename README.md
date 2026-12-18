@@ -87,6 +87,7 @@ Desarrollador Fullstack Senior con más de 7 años creando soluciones que combin
 
 - **[HubScrum](https://hubscrum.lucera.dedyn.io/)**: herramientas instantáneas para equipos ágiles, sin registro: Planning Poker, retros, daily y más.
 - **[Radar Normativo](https://github.com/luckberonne/RadarNormativo)**: seguimiento de cambios normativos en comercio exterior. [Ver sitio](https://rnormativo.com.ar/).
+- **[rewrite-it-in-rust](https://github.com/luckberonne/rewrite-it-in-rust)**: skills para agentes, plugin de Claude Code y CLI (`cargo riir`) para migrar un código a Rust de a poco, con pruebas de paridad. Incluye servidor MCP.
 - **[observe-llm](https://github.com/luckberonne/observe-llm)**: observabilidad para agentes LLM en producción, con auto-corrección (LangGraph + Langfuse).
 - **[conductor](https://github.com/luckberonne/conductor)**: orquestador de agentes locales (Claude Code / OpenCode) controlado desde Telegram.
 - **[MCPrompt](https://github.com/luckberonne/MCPrompt)**: servidor MCP que busca e inserta el chatmode de Copilot más adecuado al contexto.

@@ -266,6 +266,11 @@ export const translations = {
         title: 'NotiPrice_Worker',
         description: 'Worker that monitors prices and automatically processes change notifications and alerts.',
       },
+      {
+        title: 'rewrite-it-in-rust',
+        description:
+          'Agent skills, a Claude Code plugin and a CLI (cargo riir) to migrate a codebase to Rust incrementally: it judges whether it is worth it, plans the waves, finds the equivalent crates and proves the new program behaves like the old one. Includes an MCP server.',
+      },
     ],
     experiencesData: [
       {
@@ -599,6 +604,11 @@ export const translations = {
       {
         title: 'NotiPrice_Worker',
         description: 'Worker que monitorea precios y procesa notificaciones y alertas de cambios de forma automática.',
+      },
+      {
+        title: 'rewrite-it-in-rust',
+        description:
+          'Skills para agentes de código, plugin de Claude Code y CLI (cargo riir) para migrar un código a Rust de a poco: analiza si conviene, planifica por etapas, busca los crates equivalentes y prueba que el programa nuevo se comporta igual que el viejo. Incluye un servidor MCP.',
       },
     ],
     experiencesData: [

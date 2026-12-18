@@ -42,6 +42,7 @@ Desarrollador Fullstack Senior con más de 7 años (desde 2019) creando solucion
 ## Proyectos
 - HubScrum — https://hubscrum.lucera.dedyn.io/ — herramientas para equipos ágiles sin registro (TypeScript, React, WebSockets).
 - Radar Normativo — https://rnormativo.com.ar/ — seguimiento de cambios normativos en comercio exterior (C#, TypeScript, PostgreSQL, Docker). Código: https://github.com/luckberonne/RadarNormativo
+- rewrite-it-in-rust — https://github.com/luckberonne/rewrite-it-in-rust — skills para agentes, plugin de Claude Code y CLI para migrar código a Rust de a poco, con pruebas de paridad y servidor MCP (Rust).
 - observe-llm — https://github.com/luckberonne/observe-llm — observabilidad para agentes LLM (Python, LangGraph, Langfuse, FastAPI, Docker).
 - conductor — https://github.com/luckberonne/conductor — orquestador de agentes locales controlado desde Telegram.
 - MCPrompt — https://github.com/luckberonne/MCPrompt — servidor MCP para elegir chatmodes de Copilot.
