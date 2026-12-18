@@ -13,6 +13,7 @@
 ## Proyectos destacados
 - [HubScrum](https://hubscrum.lucera.dedyn.io/): herramientas instantáneas para equipos ágiles (Planning Poker, retros, daily), sin registro.
 - [Radar Normativo](https://rnormativo.com.ar/): seguimiento de cambios normativos en comercio exterior. [Código](https://github.com/luckberonne/RadarNormativo).
+- [rewrite-it-in-rust](https://github.com/luckberonne/rewrite-it-in-rust): skills para agentes, plugin de Claude Code y CLI (`cargo riir`) para migrar código a Rust de a poco, con pruebas de paridad y servidor MCP.
 - [observe-llm](https://github.com/luckberonne/observe-llm): observabilidad para agentes LLM en producción, con auto-corrección (LangGraph + Langfuse).
 - [conductor](https://github.com/luckberonne/conductor): orquestador de agentes locales (Claude Code / OpenCode) controlado desde Telegram.
 - [MCPrompt](https://github.com/luckberonne/MCPrompt): servidor MCP que elige el chatmode de Copilot más adecuado al contexto.

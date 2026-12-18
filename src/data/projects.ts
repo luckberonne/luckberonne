@@ -42,6 +42,8 @@ import HistoricMDImg from '../assets/images/HistoricMD.png?w=800&quality=75&form
 import HistoricMDImgWebp from '../assets/images/HistoricMD.png?w=800&quality=75&format=webp';
 import HubScrumImg from '../assets/images/HubScrum.png?w=800&quality=75&format=jpeg';
 import HubScrumImgWebp from '../assets/images/HubScrum.png?w=800&quality=75&format=webp';
+import RewriteItInRustImg from '../assets/images/RewriteItInRust.png?w=800&quality=75&format=jpeg';
+import RewriteItInRustImgWebp from '../assets/images/RewriteItInRust.png?w=800&quality=75&format=webp';
 
 type Translation = (typeof translations)['en'];
 
@@ -66,6 +68,19 @@ export const defaultImageUrl =
 /** Single source of truth for project data — used by the Projects section and the CLI. */
 export function getProjects(t: Translation): Project[] {
   return [
+    {
+      title: 'rewrite-it-in-rust',
+      category: 'ai',
+      featured: true,
+      description:
+        t.projectsData[35]?.description ||
+        'Skills para agentes de código, plugin de Claude Code y CLI (cargo riir) para migrar un código a Rust de a poco: analiza si conviene, planifica por etapas, busca los crates equivalentes y prueba que el programa nuevo se comporta igual que el viejo. Incluye un servidor MCP.',
+      image: RewriteItInRustImg,
+      imageWebp: RewriteItInRustImgWebp,
+      demoUrl: 'https://luckberonne.github.io/rewrite-it-in-rust/',
+      githubUrl: 'https://github.com/luckberonne/rewrite-it-in-rust',
+      technologies: ['Rust', 'MCP', 'Agent Skills', 'Claude Code'],
+    },
     {
       title: 'observe-llm',
       category: 'ai',
